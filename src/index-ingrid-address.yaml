@@ -249,15 +249,20 @@ $defs:
         type: string
         title: Anrede
         description: |
-          Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Hier wird die Codeliste 4300
-          verwendet (`1` Frau, `2` Herr); freie Einträge (z. B. Mrs, Mr) sind möglich, dann ist `key` `null`.
+          Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Wert aus der Codeliste 4300
+          (z. B. `Frau`, `Herr`); der Verweis auf den Eintrag steht in `salutation_ref_uri`. Freie Einträge
+          (z. B. `Mrs`, `Mr`) sind möglich, dann entfällt `salutation_ref_uri`.
         x-transform:
           iso19139-2007: |
             Kein Gegenstück in ISO 19139:2007.
         examples:
-          - 1 - Frau
+          - Frau
+          - Herr
       salutation_ref_uri:
         $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
+        description: Verweis auf den Eintrag der Codeliste 4300 zu `salutation`; fehlt bei freien Einträgen.
+        examples:
+          - /codelist/4300/1
       academic_title:
         type: string
         title: Titel
