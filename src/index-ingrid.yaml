@@ -433,7 +433,7 @@ $defs:
 
                               > Anzahl der Elemente entlang dieser Achse.
                         resolution:
-                          type: integer
+                          type: number
                           description: "Beschreibt die Auflösung der Achsen im Raster in Metern"
                           x-transform:
                             iso19139-2007: |
