@@ -1577,7 +1577,7 @@
                                 "description": "Beschreibt die Anzahl der Achsen im Raster"
                               },
                               "resolution": {
-                                "type": "integer",
+                                "type": "number",
                                 "description": "Beschreibt die Auflösung der Achsen im Raster in Metern"
                               }
                             }
@@ -2671,7 +2671,7 @@
                                 "description": "Beschreibt die Anzahl der Achsen im Raster"
                               },
                               "resolution": {
-                                "type": "integer",
+                                "type": "number",
                                 "description": "Beschreibt die Auflösung der Achsen im Raster in Metern"
                               }
                             }

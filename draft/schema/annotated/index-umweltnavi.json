@@ -1867,7 +1867,7 @@
                             }
                           },
                           "resolution": {
-                            "type": "integer",
+                            "type": "number",
                             "description": "Beschreibt die Auflösung der Achsen im Raster in Metern",
                             "x-transform": {
                               "iso19139-2007": "# Lesen & schreiben\n\n`gmd:spatialRepresentationInfo/*/gmd:axisDimensionProperties/gmd:MD_Dimension/gmd:resolution/gco:Length`\n\n> In Meter, geschrieben mit `@uom=\"m\"`. Lesen: jede Maßangabe (`gmd:resolution/*`), umgerechnet nach\n> `@uom`.\n"
