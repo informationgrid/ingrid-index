@@ -1723,12 +1723,13 @@
                   "salutation": {
                     "type": "string",
                     "title": "Anrede",
-                    "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Hier wird die Codeliste 4300\nverwendet (`1` Frau, `2` Herr); freie Einträge (z. B. Mrs, Mr) sind möglich, dann ist `key` `null`.\n",
+                    "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Wert aus der Codeliste 4300\n(z. B. `Frau`, `Herr`); der Verweis auf den Eintrag steht in `salutation_ref_uri`. Freie Einträge\n(z. B. `Mrs`, `Mr`) sind möglich, dann entfällt `salutation_ref_uri`.\n",
                     "x-transform": {
                       "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n"
                     },
                     "examples": [
-                      "1 - Frau"
+                      "Frau",
+                      "Herr"
                     ]
                   },
                   "salutation_ref_uri": {
@@ -2263,12 +2264,13 @@
                   "salutation": {
                     "type": "string",
                     "title": "Anrede",
-                    "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Hier wird die Codeliste 4300\nverwendet (`1` Frau, `2` Herr); freie Einträge (z. B. Mrs, Mr) sind möglich, dann ist `key` `null`.\n",
+                    "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Wert aus der Codeliste 4300\n(z. B. `Frau`, `Herr`); der Verweis auf den Eintrag steht in `salutation_ref_uri`. Freie Einträge\n(z. B. `Mrs`, `Mr`) sind möglich, dann entfällt `salutation_ref_uri`.\n",
                     "x-transform": {
                       "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n"
                     },
                     "examples": [
-                      "1 - Frau"
+                      "Frau",
+                      "Herr"
                     ]
                   },
                   "salutation_ref_uri": {
@@ -2507,12 +2509,13 @@
         "salutation": {
           "type": "string",
           "title": "Anrede",
-          "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Hier wird die Codeliste 4300\nverwendet (`1` Frau, `2` Herr); freie Einträge (z. B. Mrs, Mr) sind möglich, dann ist `key` `null`.\n",
+          "description": "Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Wert aus der Codeliste 4300\n(z. B. `Frau`, `Herr`); der Verweis auf den Eintrag steht in `salutation_ref_uri`. Freie Einträge\n(z. B. `Mrs`, `Mr`) sind möglich, dann entfällt `salutation_ref_uri`.\n",
           "x-transform": {
             "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n"
           },
           "examples": [
-            "1 - Frau"
+            "Frau",
+            "Herr"
           ]
         },
         "salutation_ref_uri": {

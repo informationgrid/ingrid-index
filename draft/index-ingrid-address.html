@@ -10965,8 +10965,9 @@ dieses.</p>
         </svg>
     <a href="#allOf_i1_address_then_allOf_i1_salutation" onclick="anchorLink('allOf_i1_address_then_allOf_i1_salutation')">salutation</a></div><h4>Anrede</h4><span class="badge badge-dark value-type">Type: string</span><br/>
 <div class="description collapse" id="collapseDescription_allOf_i1_address_then_allOf_i1_salutation">
-            <p>Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Hier wird die Codeliste 4300<br />
-verwendet (<code>1</code> Frau, <code>2</code> Herr); freie Einträge (z. B. Mrs, Mr) sind möglich, dann ist <code>key</code> <code>null</code>.</p>
+            <p>Anrede der Person, um eine korrekte Korrespondenz zu ermöglichen. Wert aus der Codeliste 4300<br />
+(z. B. <code>Frau</code>, <code>Herr</code>); der Verweis auf den Eintrag steht in <code>salutation_ref_uri</code>. Freie Einträge<br />
+(z. B. <code>Mrs</code>, <code>Mr</code>) sind möglich, dann entfällt <code>salutation_ref_uri</code>.</p>
 
 <h3>Transformation</h3>
 
@@ -10986,8 +10987,10 @@ verwendet (<code>1</code> Frau, <code>2</code> Herr); freie Einträge (z. B. Mrs
         
 
         <br/>
-<div class="badge badge-secondary">Example:</div>
-<br/><div id="allOf_i1_address_then_allOf_i1_salutation_ex1" class="jumbotron examples"><div class="highlight"><pre><span></span><span class="s2">"1 - Frau"</span>
+<div class="badge badge-secondary">Examples:</div>
+<br/><div id="allOf_i1_address_then_allOf_i1_salutation_ex1" class="jumbotron examples"><div class="highlight"><pre><span></span><span class="s2">"Frau"</span>
+</pre></div>
+</div><div id="allOf_i1_address_then_allOf_i1_salutation_ex2" class="jumbotron examples"><div class="highlight"><pre><span></span><span class="s2">"Herr"</span>
 </pre></div>
 </div>
             </div>
@@ -11058,8 +11061,20 @@ verwendet (<code>1</code> Frau, <code>2</code> Herr); freie Einträge (z. B. Mrs
             />
         </svg>
     <a href="#allOf_i1_address_then_allOf_i1_salutation_ref_uri" onclick="anchorLink('allOf_i1_address_then_allOf_i1_salutation_ref_uri')">salutation_ref_uri</a></div><span class="badge badge-dark value-type">Type: string</span><br/>
-<span class="description"><p>Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.</p>
-</span><a href="#allOf_i0_references_items_type_ref_uri" onclick="anchorLink('allOf_i0_references_items_type_ref_uri')" class="ref-link">Same definition as type_ref_uri</a>
+<span class="description"><p>Verweis auf den Eintrag der Codeliste 4300 zu <code>salutation</code>; fehlt bei freien Einträgen.</p>
+</span>
+
+    
+        
+
+        
+        
+
+        <br/>
+<div class="badge badge-secondary">Example:</div>
+<br/><div id="allOf_i0_references_items_type_ref_uri_ex1" class="jumbotron examples"><div class="highlight"><pre><span></span><span class="s2">"/codelist/4300/1"</span>
+</pre></div>
+</div>
             </div>
         </div>
     </div>
@@ -12525,6 +12540,6 @@ dieses.</p>
         
 
     <footer>
-        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-11-23 at 10:16:01 +0000</p>
+        <p class="generated-by-footer">Generated using <a href="https://github.com/coveooss/json-schema-for-humans">json-schema-for-humans</a> on 2026-11-23 at 13:36:44 +0000</p>
     </footer></body>
 </html>
