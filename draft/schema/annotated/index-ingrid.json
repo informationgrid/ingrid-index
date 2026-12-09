@@ -2335,10 +2335,27 @@
           }
         },
         "ingrid": {
+          "description": "Profilspezifische Angaben zum Metadatensatz. Bei `Folder` enthält `ingrid` nur `document_type`.\n",
           "unevaluatedProperties": false,
           "required": [
             "document_type"
           ],
+          "if": {
+            "properties": {
+              "document_type": {
+                "const": "Folder"
+              }
+            },
+            "required": [
+              "document_type"
+            ]
+          },
+          "then": {
+            "description": "Ordner enthalten nur die \"Root fields\".",
+            "propertyNames": {
+              "const": "document_type"
+            }
+          },
           "properties": {
             "document_type": {
               "type": "string",
@@ -2351,10 +2368,11 @@
                 "InGridPublication",
                 "InGridProject",
                 "InGridSpecialisedTask",
-                "InGridAlgorithm"
+                "InGridAlgorithm",
+                "Folder"
               ],
               "x-transform": {
-                "iso19139-2007": "# Lesen & schreiben\n\n`gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue`\n\n## Mapping (lookup)\n\n- `InGridGeoDataset` ↔ `dataset` (lesen auch `series` und ohne Angabe)\n- `InGridGeoService` ↔ `service`\n- `InGridInformationSystem` ↔ `application`\n- `InGridSpecialisedTask` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `job`\n- `InGridPublication` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `document`\n- `InGridProject` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `project`\n- `InGridDataCollection` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `database`\n\n> Lesen: `nonGeographicDataset` mit anderem `gmd:hierarchyLevelName` → `InGridGeoDataset`.\n> Schreiben: `series` lässt sich nicht unterscheiden und wird `dataset`.\n"
+                "iso19139-2007": "# Lesen & schreiben\n\n`gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue`\n\n## Mapping (lookup)\n\n- `InGridGeoDataset` ↔ `dataset` (lesen auch `series` und ohne Angabe)\n- `InGridGeoService` ↔ `service`\n- `InGridInformationSystem` ↔ `application`\n- `InGridSpecialisedTask` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `job`\n- `InGridPublication` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `document`\n- `InGridProject` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `project`\n- `InGridDataCollection` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `database`\n\n> Lesen: `nonGeographicDataset` mit anderem `gmd:hierarchyLevelName` → `InGridGeoDataset`.\n> Schreiben: `series` lässt sich nicht unterscheiden und wird `dataset`.\n> `Folder` hat kein Gegenstück in ISO 19139:2007; Ordner werden nicht geschrieben.\n"
               },
               "examples": [
                 "InGridGeoDataset",
@@ -4137,10 +4155,27 @@
           }
         },
         "ingrid": {
+          "description": "Profilspezifische Angaben zum Metadatensatz. Bei `Folder` enthält `ingrid` nur `document_type`.\n",
           "unevaluatedProperties": false,
           "required": [
             "document_type"
           ],
+          "if": {
+            "properties": {
+              "document_type": {
+                "const": "Folder"
+              }
+            },
+            "required": [
+              "document_type"
+            ]
+          },
+          "then": {
+            "description": "Ordner enthalten nur die \"Root fields\".",
+            "propertyNames": {
+              "const": "document_type"
+            }
+          },
           "properties": {
             "document_type": {
               "type": "string",
@@ -4153,10 +4188,11 @@
                 "InGridPublication",
                 "InGridProject",
                 "InGridSpecialisedTask",
-                "InGridAlgorithm"
+                "InGridAlgorithm",
+                "Folder"
               ],
               "x-transform": {
-                "iso19139-2007": "# Lesen & schreiben\n\n`gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue`\n\n## Mapping (lookup)\n\n- `InGridGeoDataset` ↔ `dataset` (lesen auch `series` und ohne Angabe)\n- `InGridGeoService` ↔ `service`\n- `InGridInformationSystem` ↔ `application`\n- `InGridSpecialisedTask` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `job`\n- `InGridPublication` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `document`\n- `InGridProject` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `project`\n- `InGridDataCollection` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `database`\n\n> Lesen: `nonGeographicDataset` mit anderem `gmd:hierarchyLevelName` → `InGridGeoDataset`.\n> Schreiben: `series` lässt sich nicht unterscheiden und wird `dataset`.\n"
+                "iso19139-2007": "# Lesen & schreiben\n\n`gmd:hierarchyLevel/gmd:MD_ScopeCode/@codeListValue`\n\n## Mapping (lookup)\n\n- `InGridGeoDataset` ↔ `dataset` (lesen auch `series` und ohne Angabe)\n- `InGridGeoService` ↔ `service`\n- `InGridInformationSystem` ↔ `application`\n- `InGridSpecialisedTask` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `job`\n- `InGridPublication` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `document`\n- `InGridProject` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `project`\n- `InGridDataCollection` ↔ `nonGeographicDataset` mit `gmd:hierarchyLevelName` `database`\n\n> Lesen: `nonGeographicDataset` mit anderem `gmd:hierarchyLevelName` → `InGridGeoDataset`.\n> Schreiben: `series` lässt sich nicht unterscheiden und wird `dataset`.\n> `Folder` hat kein Gegenstück in ISO 19139:2007; Ordner werden nicht geschrieben.\n"
               },
               "examples": [
                 "InGridGeoDataset",

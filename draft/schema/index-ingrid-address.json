@@ -1759,9 +1759,33 @@
       "type": "object",
       "title": "Address",
       "required": [
-        "contacts",
         "address"
       ],
+      "if": {
+        "properties": {
+          "address": {
+            "properties": {
+              "document_type": {
+                "const": "Folder"
+              }
+            },
+            "required": [
+              "document_type"
+            ]
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "then": {
+        "description": "Ordner enthalten nur die \"Root fields\"; `contacts` ist nicht Pflicht."
+      },
+      "else": {
+        "required": [
+          "contacts"
+        ]
+      },
       "properties": {
         "metadata": {
           "description": "Angaben zur Adresse statt zum Metadatensatz.",
@@ -1973,7 +1997,7 @@
         },
         "address": {
           "type": "object",
-          "description": "Der Inhalt hängt von dem verwendeten `document_type` ab.",
+          "description": "Der Inhalt hängt von dem verwendeten `document_type` ab. Bei `Folder` enthält `address` nur\n`document_type`.\n",
           "if": {
             "properties": {
               "document_type": {
@@ -1991,10 +2015,11 @@
                 "properties": {
                   "document_type": {
                     "type": "string",
-                    "description": "Beschreibt, ob die Adresse eine Person oder eine Organisation ist.",
+                    "description": "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist.",
                     "enum": [
                       "InGridPersonDoc",
-                      "InGridOrganisationDoc"
+                      "InGridOrganisationDoc",
+                      "Folder"
                     ]
                   },
                   "position_name": {
@@ -2118,77 +2143,105 @@
             ]
           },
           "else": {
-            "type": "object",
-            "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-            "unevaluatedProperties": false,
-            "properties": {
-              "document_type": {
-                "type": "string",
-                "description": "Beschreibt, ob die Adresse eine Person oder eine Organisation ist.",
-                "enum": [
-                  "InGridPersonDoc",
-                  "InGridOrganisationDoc"
-                ]
+            "if": {
+              "properties": {
+                "document_type": {
+                  "const": "Folder"
+                }
               },
-              "position_name": {
-                "type": "string",
-                "title": "Aufgaben",
-                "description": "Angabe der Zuständigkeiten und Aufgaben einer Institution. In knapper, aussagekräftiger Form\nsollen die Aufgaben und Zuständigkeiten der eingetragenen Institution dargestellt werden.\n",
-                "$comment": "InGrid-Domain 377",
-                "examples": [
-                  "Erarbeitung von fachlichen Grundlagen für Entscheidungen der Bezirksregierungen im Bereich des Naturschutzes sowie Erstellung von Gutachten in besonderen Fällen gemäß NNatG"
-                ]
+              "required": [
+                "document_type"
+              ]
+            },
+            "then": {
+              "unevaluatedProperties": false,
+              "type": "object",
+              "description": "Ordner zur Strukturierung der Adressen. Es werden nur die \"Root fields\" verwendet; `address`\nenthält ausschließlich `document_type`.\n",
+              "properties": {
+                "document_type": {
+                  "type": "string",
+                  "description": "Kennzeichnet den Eintrag als Ordner.",
+                  "const": "Folder"
+                }
               },
-              "hours_of_service": {
-                "type": "string",
-                "title": "Servicezeiten",
-                "description": "Zeitraum inklusive der Zeitzone, wann die verantwortliche Person oder Organisation erreicht werden\nkann.\n"
-              },
-              "cross_references": {
-                "type": "array",
-                "title": "Verknüpfungen",
-                "description": "Interne InGrid-Verknüpfungen der Adresse:\n\n* Übergeordnete Adresse: ein Eintrag mit `direction` `OUT`, ohne `reference_type`.\n* Zugeordnete Datensätze (Datensätze, die die Adresse verwenden): je Datensatz ein Eintrag mit\n  `direction` `IN`; `reference_type` ist die Rolle, in der der Datensatz die Adresse verwendet\n  (z. B. `pointOfContact`).\n",
-                "items": {
-                  "type": "object",
-                  "title": "Verknüpfung",
-                  "description": "Interne InGrid-Verknüpfung mit einem anderen Datensatz oder einer Adresse.",
-                  "unevaluatedProperties": false,
-                  "properties": {
-                    "uuid": {
-                      "type": "string",
-                      "description": "UUID des verknüpften Dokuments."
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "Titel des verknüpften Dokuments."
-                    },
-                    "document_type": {
-                      "type": "string",
-                      "description": "Dokumenttyp des verknüpften Dokuments (`ingrid.document_type` bzw. `address.document_type`)."
-                    },
-                    "description": {
-                      "type": "string",
-                      "description": "Beschreibung des verknüpften Dokuments."
-                    },
-                    "reference_type": {
-                      "type": "string",
-                      "description": "Art der Verknüpfung."
-                    },
-                    "direction": {
-                      "type": "string",
-                      "description": "`OUT`: dieses Dokument verweist auf das verknüpfte. `IN`: das verknüpfte Dokument verweist auf\ndieses.\n",
-                      "enum": [
-                        "IN",
-                        "OUT"
-                      ]
+              "required": [
+                "document_type"
+              ]
+            },
+            "else": {
+              "type": "object",
+              "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
+              "unevaluatedProperties": false,
+              "properties": {
+                "document_type": {
+                  "type": "string",
+                  "description": "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist.",
+                  "enum": [
+                    "InGridPersonDoc",
+                    "InGridOrganisationDoc",
+                    "Folder"
+                  ]
+                },
+                "position_name": {
+                  "type": "string",
+                  "title": "Aufgaben",
+                  "description": "Angabe der Zuständigkeiten und Aufgaben einer Institution. In knapper, aussagekräftiger Form\nsollen die Aufgaben und Zuständigkeiten der eingetragenen Institution dargestellt werden.\n",
+                  "$comment": "InGrid-Domain 377",
+                  "examples": [
+                    "Erarbeitung von fachlichen Grundlagen für Entscheidungen der Bezirksregierungen im Bereich des Naturschutzes sowie Erstellung von Gutachten in besonderen Fällen gemäß NNatG"
+                  ]
+                },
+                "hours_of_service": {
+                  "type": "string",
+                  "title": "Servicezeiten",
+                  "description": "Zeitraum inklusive der Zeitzone, wann die verantwortliche Person oder Organisation erreicht werden\nkann.\n"
+                },
+                "cross_references": {
+                  "type": "array",
+                  "title": "Verknüpfungen",
+                  "description": "Interne InGrid-Verknüpfungen der Adresse:\n\n* Übergeordnete Adresse: ein Eintrag mit `direction` `OUT`, ohne `reference_type`.\n* Zugeordnete Datensätze (Datensätze, die die Adresse verwenden): je Datensatz ein Eintrag mit\n  `direction` `IN`; `reference_type` ist die Rolle, in der der Datensatz die Adresse verwendet\n  (z. B. `pointOfContact`).\n",
+                  "items": {
+                    "type": "object",
+                    "title": "Verknüpfung",
+                    "description": "Interne InGrid-Verknüpfung mit einem anderen Datensatz oder einer Adresse.",
+                    "unevaluatedProperties": false,
+                    "properties": {
+                      "uuid": {
+                        "type": "string",
+                        "description": "UUID des verknüpften Dokuments."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Titel des verknüpften Dokuments."
+                      },
+                      "document_type": {
+                        "type": "string",
+                        "description": "Dokumenttyp des verknüpften Dokuments (`ingrid.document_type` bzw. `address.document_type`)."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Beschreibung des verknüpften Dokuments."
+                      },
+                      "reference_type": {
+                        "type": "string",
+                        "description": "Art der Verknüpfung."
+                      },
+                      "direction": {
+                        "type": "string",
+                        "description": "`OUT`: dieses Dokument verweist auf das verknüpfte. `IN`: das verknüpfte Dokument verweist auf\ndieses.\n",
+                        "enum": [
+                          "IN",
+                          "OUT"
+                        ]
+                      }
                     }
                   }
                 }
-              }
-            },
-            "required": [
-              "document_type"
-            ]
+              },
+              "required": [
+                "document_type"
+              ]
+            }
           }
         }
       }
@@ -2320,9 +2373,33 @@
       "type": "object",
       "title": "Address",
       "required": [
-        "contacts",
         "address"
       ],
+      "if": {
+        "properties": {
+          "address": {
+            "properties": {
+              "document_type": {
+                "const": "Folder"
+              }
+            },
+            "required": [
+              "document_type"
+            ]
+          }
+        },
+        "required": [
+          "address"
+        ]
+      },
+      "then": {
+        "description": "Ordner enthalten nur die \"Root fields\"; `contacts` ist nicht Pflicht."
+      },
+      "else": {
+        "required": [
+          "contacts"
+        ]
+      },
       "properties": {
         "metadata": {
           "description": "Angaben zur Adresse statt zum Metadatensatz.",
@@ -2534,7 +2611,7 @@
         },
         "address": {
           "type": "object",
-          "description": "Der Inhalt hängt von dem verwendeten `document_type` ab.",
+          "description": "Der Inhalt hängt von dem verwendeten `document_type` ab. Bei `Folder` enthält `address` nur\n`document_type`.\n",
           "if": {
             "properties": {
               "document_type": {
@@ -2552,10 +2629,11 @@
                 "properties": {
                   "document_type": {
                     "type": "string",
-                    "description": "Beschreibt, ob die Adresse eine Person oder eine Organisation ist.",
+                    "description": "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist.",
                     "enum": [
                       "InGridPersonDoc",
-                      "InGridOrganisationDoc"
+                      "InGridOrganisationDoc",
+                      "Folder"
                     ]
                   },
                   "position_name": {
@@ -2679,77 +2757,105 @@
             ]
           },
           "else": {
-            "type": "object",
-            "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-            "unevaluatedProperties": false,
-            "properties": {
-              "document_type": {
-                "type": "string",
-                "description": "Beschreibt, ob die Adresse eine Person oder eine Organisation ist.",
-                "enum": [
-                  "InGridPersonDoc",
-                  "InGridOrganisationDoc"
-                ]
+            "if": {
+              "properties": {
+                "document_type": {
+                  "const": "Folder"
+                }
               },
-              "position_name": {
-                "type": "string",
-                "title": "Aufgaben",
-                "description": "Angabe der Zuständigkeiten und Aufgaben einer Institution. In knapper, aussagekräftiger Form\nsollen die Aufgaben und Zuständigkeiten der eingetragenen Institution dargestellt werden.\n",
-                "$comment": "InGrid-Domain 377",
-                "examples": [
-                  "Erarbeitung von fachlichen Grundlagen für Entscheidungen der Bezirksregierungen im Bereich des Naturschutzes sowie Erstellung von Gutachten in besonderen Fällen gemäß NNatG"
-                ]
+              "required": [
+                "document_type"
+              ]
+            },
+            "then": {
+              "unevaluatedProperties": false,
+              "type": "object",
+              "description": "Ordner zur Strukturierung der Adressen. Es werden nur die \"Root fields\" verwendet; `address`\nenthält ausschließlich `document_type`.\n",
+              "properties": {
+                "document_type": {
+                  "type": "string",
+                  "description": "Kennzeichnet den Eintrag als Ordner.",
+                  "const": "Folder"
+                }
               },
-              "hours_of_service": {
-                "type": "string",
-                "title": "Servicezeiten",
-                "description": "Zeitraum inklusive der Zeitzone, wann die verantwortliche Person oder Organisation erreicht werden\nkann.\n"
-              },
-              "cross_references": {
-                "type": "array",
-                "title": "Verknüpfungen",
-                "description": "Interne InGrid-Verknüpfungen der Adresse:\n\n* Übergeordnete Adresse: ein Eintrag mit `direction` `OUT`, ohne `reference_type`.\n* Zugeordnete Datensätze (Datensätze, die die Adresse verwenden): je Datensatz ein Eintrag mit\n  `direction` `IN`; `reference_type` ist die Rolle, in der der Datensatz die Adresse verwendet\n  (z. B. `pointOfContact`).\n",
-                "items": {
-                  "type": "object",
-                  "title": "Verknüpfung",
-                  "description": "Interne InGrid-Verknüpfung mit einem anderen Datensatz oder einer Adresse.",
-                  "unevaluatedProperties": false,
-                  "properties": {
-                    "uuid": {
-                      "type": "string",
-                      "description": "UUID des verknüpften Dokuments."
-                    },
-                    "name": {
-                      "type": "string",
-                      "description": "Titel des verknüpften Dokuments."
-                    },
-                    "document_type": {
-                      "type": "string",
-                      "description": "Dokumenttyp des verknüpften Dokuments (`ingrid.document_type` bzw. `address.document_type`)."
-                    },
-                    "description": {
-                      "type": "string",
-                      "description": "Beschreibung des verknüpften Dokuments."
-                    },
-                    "reference_type": {
-                      "type": "string",
-                      "description": "Art der Verknüpfung."
-                    },
-                    "direction": {
-                      "type": "string",
-                      "description": "`OUT`: dieses Dokument verweist auf das verknüpfte. `IN`: das verknüpfte Dokument verweist auf\ndieses.\n",
-                      "enum": [
-                        "IN",
-                        "OUT"
-                      ]
+              "required": [
+                "document_type"
+              ]
+            },
+            "else": {
+              "type": "object",
+              "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
+              "unevaluatedProperties": false,
+              "properties": {
+                "document_type": {
+                  "type": "string",
+                  "description": "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist.",
+                  "enum": [
+                    "InGridPersonDoc",
+                    "InGridOrganisationDoc",
+                    "Folder"
+                  ]
+                },
+                "position_name": {
+                  "type": "string",
+                  "title": "Aufgaben",
+                  "description": "Angabe der Zuständigkeiten und Aufgaben einer Institution. In knapper, aussagekräftiger Form\nsollen die Aufgaben und Zuständigkeiten der eingetragenen Institution dargestellt werden.\n",
+                  "$comment": "InGrid-Domain 377",
+                  "examples": [
+                    "Erarbeitung von fachlichen Grundlagen für Entscheidungen der Bezirksregierungen im Bereich des Naturschutzes sowie Erstellung von Gutachten in besonderen Fällen gemäß NNatG"
+                  ]
+                },
+                "hours_of_service": {
+                  "type": "string",
+                  "title": "Servicezeiten",
+                  "description": "Zeitraum inklusive der Zeitzone, wann die verantwortliche Person oder Organisation erreicht werden\nkann.\n"
+                },
+                "cross_references": {
+                  "type": "array",
+                  "title": "Verknüpfungen",
+                  "description": "Interne InGrid-Verknüpfungen der Adresse:\n\n* Übergeordnete Adresse: ein Eintrag mit `direction` `OUT`, ohne `reference_type`.\n* Zugeordnete Datensätze (Datensätze, die die Adresse verwenden): je Datensatz ein Eintrag mit\n  `direction` `IN`; `reference_type` ist die Rolle, in der der Datensatz die Adresse verwendet\n  (z. B. `pointOfContact`).\n",
+                  "items": {
+                    "type": "object",
+                    "title": "Verknüpfung",
+                    "description": "Interne InGrid-Verknüpfung mit einem anderen Datensatz oder einer Adresse.",
+                    "unevaluatedProperties": false,
+                    "properties": {
+                      "uuid": {
+                        "type": "string",
+                        "description": "UUID des verknüpften Dokuments."
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Titel des verknüpften Dokuments."
+                      },
+                      "document_type": {
+                        "type": "string",
+                        "description": "Dokumenttyp des verknüpften Dokuments (`ingrid.document_type` bzw. `address.document_type`)."
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "Beschreibung des verknüpften Dokuments."
+                      },
+                      "reference_type": {
+                        "type": "string",
+                        "description": "Art der Verknüpfung."
+                      },
+                      "direction": {
+                        "type": "string",
+                        "description": "`OUT`: dieses Dokument verweist auf das verknüpfte. `IN`: das verknüpfte Dokument verweist auf\ndieses.\n",
+                        "enum": [
+                          "IN",
+                          "OUT"
+                        ]
+                      }
                     }
                   }
                 }
-              }
-            },
-            "required": [
-              "document_type"
-            ]
+              },
+              "required": [
+                "document_type"
+              ]
+            }
           }
         }
       }
@@ -2761,10 +2867,11 @@
       "properties": {
         "document_type": {
           "type": "string",
-          "description": "Beschreibt, ob die Adresse eine Person oder eine Organisation ist.",
+          "description": "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist.",
           "enum": [
             "InGridPersonDoc",
-            "InGridOrganisationDoc"
+            "InGridOrganisationDoc",
+            "Folder"
           ]
         },
         "position_name": {
@@ -2821,6 +2928,21 @@
               }
             }
           }
+        }
+      },
+      "required": [
+        "document_type"
+      ]
+    },
+    "Folder": {
+      "type": "object",
+      "description": "Ordner zur Strukturierung der Adressen. Es werden nur die \"Root fields\" verwendet; `address`\nenthält ausschließlich `document_type`.\n",
+      "unevaluatedProperties": false,
+      "properties": {
+        "document_type": {
+          "type": "string",
+          "description": "Kennzeichnet den Eintrag als Ordner.",
+          "const": "Folder"
         }
       },
       "required": [

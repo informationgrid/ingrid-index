@@ -2037,10 +2037,27 @@
           }
         },
         "ingrid": {
+          "description": "Profilspezifische Angaben zum Metadatensatz. Bei `Folder` enthält `ingrid` nur `document_type`.\n",
           "unevaluatedProperties": false,
           "required": [
             "document_type"
           ],
+          "if": {
+            "properties": {
+              "document_type": {
+                "const": "Folder"
+              }
+            },
+            "required": [
+              "document_type"
+            ]
+          },
+          "then": {
+            "description": "Ordner enthalten nur die \"Root fields\".",
+            "propertyNames": {
+              "const": "document_type"
+            }
+          },
           "properties": {
             "document_type": {
               "type": "string",
@@ -2053,7 +2070,8 @@
                 "InGridPublication",
                 "InGridProject",
                 "InGridSpecialisedTask",
-                "InGridAlgorithm"
+                "InGridAlgorithm",
+                "Folder"
               ],
               "examples": [
                 "InGridGeoDataset",
