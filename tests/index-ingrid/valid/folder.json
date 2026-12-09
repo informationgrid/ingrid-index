@@ -1,0 +1,13 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid.json",
+  "id": "folder-example",
+  "title": "Folder example",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "Folder"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-address.json",
+  "id": "address-example",
+  "title": "Address example",
+  "metadata": {
+    "data_type": "ADDRESS",
+    "created": null,
+    "modified": null
+  },
+  "address": {
+    "document_type": "InGridOrganisationDoc"
+  }
+}

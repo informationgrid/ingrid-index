@@ -35,7 +35,19 @@ $defs:
   Address:
     type: object
     title: Address
-    required: [ contacts, address ]
+    required: [ address ]
+    if:
+      properties:
+        address:
+          properties:
+            document_type:
+              const: Folder
+          required: [ document_type ]
+      required: [ address ]
+    then:
+      description: Ordner enthalten nur die "Root fields"; `contacts` ist nicht Pflicht.
+    else:
+      required: [ contacts ]
     properties:
       id:
         x-transform:
@@ -156,7 +168,9 @@ $defs:
                 - Niedersachsen
       address:
         type: object
-        description: Der Inhalt hängt von dem verwendeten `document_type` ab.
+        description: |
+          Der Inhalt hängt von dem verwendeten `document_type` ab. Bei `Folder` enthält `address` nur
+          `document_type`.
         if:
           properties:
             document_type:
@@ -167,8 +181,17 @@ $defs:
             - $ref: "#/$defs/GeneralAddress"
             - $ref: "#/$defs/Person"
         else:
-          unevaluatedProperties: false
-          $ref: "#/$defs/GeneralAddress"
+          if:
+            properties:
+              document_type:
+                const: Folder
+            required: [ document_type ]
+          then:
+            unevaluatedProperties: false
+            $ref: "#/$defs/Folder"
+          else:
+            unevaluatedProperties: false
+            $ref: "#/$defs/GeneralAddress"
   GeneralAddress:
     type: object
     description: |
@@ -178,10 +201,11 @@ $defs:
     properties:
       document_type:
         type: string
-        description: "Beschreibt, ob die Adresse eine Person oder eine Organisation ist."
+        description: "Beschreibt, ob die Adresse eine Person, eine Organisation oder ein Ordner ist."
         enum:
           - InGridPersonDoc
           - InGridOrganisationDoc
+          - Folder
         x-transform:
           iso19139-2007: |
             # Lesen
@@ -197,6 +221,8 @@ $defs:
 
             Wird nicht als eigenes Element geschrieben; bestimmt, ob `title` als `gmd:individualName` oder
             `gmd:organisationName` geschrieben wird.
+
+            > `Folder` hat kein Gegenstück in ISO 19139:2007; Ordner werden nicht geschrieben.
 
       position_name:
         type: string
@@ -240,6 +266,22 @@ $defs:
             Kein Gegenstück in ISO 19139:2007. Interne InGrid-Verknüpfungen.
         items:
           $ref: ./parts/shared-types.yaml#/$defs/CrossReference
+    required:
+      - document_type
+  Folder:
+    type: object
+    description: |
+      Ordner zur Strukturierung der Adressen. Es werden nur die "Root fields" verwendet; `address`
+      enthält ausschließlich `document_type`.
+    unevaluatedProperties: false
+    properties:
+      document_type:
+        type: string
+        description: "Kennzeichnet den Eintrag als Ordner."
+        const: Folder
+        x-transform:
+          iso19139-2007: |
+            Kein Gegenstück in ISO 19139:2007. Ordner werden nicht geschrieben.
     required:
       - document_type
   Person:

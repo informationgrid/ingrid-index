@@ -143,9 +143,20 @@ $defs:
                 Wird nicht geschrieben; das ISO-Dokument entsteht aus den übrigen Feldern.
 
       ingrid:
+        description: |
+          Profilspezifische Angaben zum Metadatensatz. Bei `Folder` enthält `ingrid` nur `document_type`.
         unevaluatedProperties: false
         required:
           - document_type
+        if:
+          properties:
+            document_type:
+              const: Folder
+          required: [ document_type ]
+        then:
+          description: Ordner enthalten nur die "Root fields".
+          propertyNames:
+            const: document_type
         properties:
 
           document_type:
@@ -160,6 +171,7 @@ $defs:
               - InGridProject
               - InGridSpecialisedTask
               - InGridAlgorithm
+              - Folder
             x-transform:
               iso19139-2007: |
                 # Lesen & schreiben
@@ -178,6 +190,7 @@ $defs:
 
                 > Lesen: `nonGeographicDataset` mit anderem `gmd:hierarchyLevelName` → `InGridGeoDataset`.
                 > Schreiben: `series` lässt sich nicht unterscheiden und wird `dataset`.
+                > `Folder` hat kein Gegenstück in ISO 19139:2007; Ordner werden nicht geschrieben.
             examples:
               - InGridGeoDataset
               - InGridGeoService
