@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.ingrid-oss.eu/index/draft/schema/index-opendata.json",
   "title": "InGrid Index - OpenData",
+  "$id": "https://schema.ingrid-oss.eu/index/draft/schema/index-opendata.json",
   "description": "Schema for InGrid Index - OpenData\nHinweise:\n* Webseite als Reference\n* Qualitätssicherungsprozess URI als Reference\n* Schlagworte, HVD-Kategorien und Open Data Kategorien als keywords\n* ist HVD, sobald mindestens eine Open Data Kategorie vorhanden ist\n* \n",
   "type": "object",
   "unevaluatedProperties": false,
@@ -29,7 +29,6 @@
         "metadata": {
           "description": "Enthält Metadaten über den Datensatz. Dies kann das Erstellungs- oder Änderungsdatum sein, oder aus welcher Quelle der Datensatz stammt.",
           "type": "object",
-          "unevaluatedProperties": false,
           "properties": {
             "data_type": {
               "type": "string",
@@ -216,7 +215,6 @@
           "items": {
             "type": "object",
             "title": "Spatial Core",
-            "unevaluatedProperties": false,
             "properties": {
               "name": {
                 "type": "string",
@@ -695,7 +693,6 @@
         "SpatialItem": {
           "title": "Spatial Core",
           "type": "object",
-          "unevaluatedProperties": false,
           "properties": {
             "name": {
               "type": "string",
@@ -992,9 +989,320 @@
             }
           ]
         },
+        "StrictSpatials": {
+          "type": "object",
+          "properties": {
+            "spatials": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "title": "Spatial Core",
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                        "examples": [
+                          "<oid>-<geometrie-id> (für UMWELTNAVI)"
+                        ]
+                      },
+                      "geometry": {
+                        "type": "object",
+                        "description": "Enthält die GeoJSON-Repräsentation, die für eine optimierte Suche benötigt wird. Siehe auch https://de.wikipedia.org/wiki/GeoJSON",
+                        "oneOf": [
+                          {
+                            "title": "GeoJSON Point",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "Point"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "minItems": 2,
+                                "items": {
+                                  "type": "number"
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "GeoJSON LineString",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "LineString"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "minItems": 2,
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "GeoJSON Polygon",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "Polygon"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 4,
+                                  "items": {
+                                    "type": "array",
+                                    "minItems": 2,
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "GeoJSON MultiPoint",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "MultiPoint"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "GeoJSON MultiLineString",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "MultiLineString"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "items": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "number"
+                                    }
+                                  }
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "title": "GeoJSON MultiPolygon",
+                            "type": "object",
+                            "required": [
+                              "type",
+                              "coordinates"
+                            ],
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": [
+                                  "MultiPolygon"
+                                ]
+                              },
+                              "coordinates": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "array",
+                                    "minItems": 4,
+                                    "items": {
+                                      "type": "array",
+                                      "minItems": 2,
+                                      "items": {
+                                        "type": "number"
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "bbox": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      "bbox": {
+                        "type": "array",
+                        "title": "Bounding Box",
+                        "description": "Umschließende BBOX der Geometrie. Die Reihenfolge der Koordinaten ist `[min Longitude west, min Latitude south, max Longitude east, max Latitude north]`.",
+                        "items": {
+                          "type": "number",
+                          "minimum": -180,
+                          "maximum": 180,
+                          "minItems": 4,
+                          "maxItems": 4
+                        }
+                      },
+                      "wkt": {
+                        "type": "string",
+                        "title": "Well-known text",
+                        "description": "Angabe eines Well-known text-Formats."
+                      },
+                      "toponym": {
+                        "type": "array",
+                        "title": "Toponym",
+                        "items": {
+                          "type": "string",
+                          "description": "Textueller Raumbezug (wie Stadtnamen oder Flussnamen)",
+                          "examples": [
+                            "Frankfurt am Main",
+                            "Hamburg"
+                          ]
+                        },
+                        "minItems": 0
+                      },
+                      "administrative": {
+                        "type": "object",
+                        "unevaluatedProperties": false,
+                        "properties": {
+                          "state": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Land (z.B. ni, sh, rp)"
+                            },
+                            "minItems": 0
+                          },
+                          "regional_key": {
+                            "type": "string"
+                          }
+                        },
+                        "description": "Administrative Zuordnung"
+                      }
+                    },
+                    "anyOf": [
+                      {
+                        "required": [
+                          "bbox"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "wkt"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "toponym"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "administrative"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        },
         "Metadata": {
           "type": "object",
-          "unevaluatedProperties": false,
           "properties": {
             "data_type": {
               "type": "string",
@@ -1137,6 +1445,318 @@
     },
     {
       "type": "object",
+      "properties": {
+        "spatials": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "title": "Spatial Core",
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                    "examples": [
+                      "<oid>-<geometrie-id> (für UMWELTNAVI)"
+                    ]
+                  },
+                  "geometry": {
+                    "type": "object",
+                    "description": "Enthält die GeoJSON-Repräsentation, die für eine optimierte Suche benötigt wird. Siehe auch https://de.wikipedia.org/wiki/GeoJSON",
+                    "oneOf": [
+                      {
+                        "title": "GeoJSON Point",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "Point"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "minItems": 2,
+                            "items": {
+                              "type": "number"
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "GeoJSON LineString",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "LineString"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "minItems": 2,
+                            "items": {
+                              "type": "array",
+                              "minItems": 2,
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "GeoJSON Polygon",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "Polygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "minItems": 4,
+                              "items": {
+                                "type": "array",
+                                "minItems": 2,
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "GeoJSON MultiPoint",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "MultiPoint"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "minItems": 2,
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "GeoJSON MultiLineString",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "MultiLineString"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "minItems": 2,
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "number"
+                                }
+                              }
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "title": "GeoJSON MultiPolygon",
+                        "type": "object",
+                        "required": [
+                          "type",
+                          "coordinates"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "MultiPolygon"
+                            ]
+                          },
+                          "coordinates": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "minItems": 4,
+                                "items": {
+                                  "type": "array",
+                                  "minItems": 2,
+                                  "items": {
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "bbox": {
+                            "type": "array",
+                            "minItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "bbox": {
+                    "type": "array",
+                    "title": "Bounding Box",
+                    "description": "Umschließende BBOX der Geometrie. Die Reihenfolge der Koordinaten ist `[min Longitude west, min Latitude south, max Longitude east, max Latitude north]`.",
+                    "items": {
+                      "type": "number",
+                      "minimum": -180,
+                      "maximum": 180,
+                      "minItems": 4,
+                      "maxItems": 4
+                    }
+                  },
+                  "wkt": {
+                    "type": "string",
+                    "title": "Well-known text",
+                    "description": "Angabe eines Well-known text-Formats."
+                  },
+                  "toponym": {
+                    "type": "array",
+                    "title": "Toponym",
+                    "items": {
+                      "type": "string",
+                      "description": "Textueller Raumbezug (wie Stadtnamen oder Flussnamen)",
+                      "examples": [
+                        "Frankfurt am Main",
+                        "Hamburg"
+                      ]
+                    },
+                    "minItems": 0
+                  },
+                  "administrative": {
+                    "type": "object",
+                    "unevaluatedProperties": false,
+                    "properties": {
+                      "state": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "description": "Land (z.B. ni, sh, rp)"
+                        },
+                        "minItems": 0
+                      },
+                      "regional_key": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "Administrative Zuordnung"
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "bbox"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "wkt"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "toponym"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "administrative"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
       "title": "OpenData",
       "properties": {
         "exports": {
@@ -1162,6 +1782,7 @@
               "type": "array",
               "items": {
                 "type": "object",
+                "unevaluatedProperties": false,
                 "properties": {
                   "format": {
                     "type": "string"
@@ -1213,5 +1834,198 @@
         }
       }
     }
-  ]
+  ],
+  "properties": {
+    "metadata": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "data_type": {
+              "type": "string",
+              "description": "Beschreibt den Typ des Metadatensatzes im Index. Jeder Eintrag beschreibt eine bestimmte Eigenschaft des Datensatzes. Die Eigenschaften z.B. im Portal verwendet, um eine bestimmte Darstellung des Metadatensatzes zu steuern. Der Wert muss vom Profil bestimmt werden.\n",
+              "examples": [
+                "UmweltNAVI Datensatz ['UMWELTNAVI']",
+                "InGrid Datensatz ['INGRID']",
+                "UVP Datensatz ['UVP']"
+              ]
+            },
+            "created": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Das Datum der Erstellung des Metadatensatzes. ISO 8601 Format.\n",
+              "examples": [
+                "2026-04-22T12:00:00Z",
+                "2026-04-22T12:00:00+01:00"
+              ]
+            },
+            "modified": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Das Datum der letzten Änderung des Metadatensatzes. ISO 8601 Format.\n",
+              "examples": [
+                "2026-04-22T12:00:00Z",
+                "2026-04-22T12:00:00+01:00"
+              ]
+            },
+            "issued": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Das Datum der ersten Veröffentlichung des Metadatensatzes. ISO 8601 Format.\n"
+            },
+            "partner": {
+              "type": "string",
+              "description": "Der Partner der Datenquelle als Kürzel.\n",
+              "examples": [
+                "bb",
+                "st"
+              ]
+            },
+            "provider": {
+              "type": "string",
+              "description": "Der Anbieter der Datenquelle.",
+              "examples": [
+                "ni_gll",
+                "bw_mj"
+              ]
+            },
+            "language": {
+              "title": "language",
+              "type": "string",
+              "description": "Angabe der Sprache des Metadatensatzes im ISO 639-1 Format",
+              "examples": [
+                "de",
+                "en"
+              ]
+            },
+            "datasource": {
+              "unevaluatedProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Die ID der Datenquelle."
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Der Name der Datenquelle."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Der Typ der Datenquelle.",
+                  "$comment": "Anforderung kommt aus Harvester.",
+                  "examples": [
+                    "csw",
+                    "wfs",
+                    "ckan",
+                    "json",
+                    "dcat",
+                    "dcatapplu",
+                    "GENESIS",
+                    "sparql",
+                    "oai_iso19139"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "data_type",
+            "created",
+            "modified"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  },
+  "$defs": {
+    "OpenData": {
+      "type": "object",
+      "title": "OpenData",
+      "properties": {
+        "exports": {
+          "unevaluatedProperties": false,
+          "properties": {
+            "rdf": {
+              "type": "string",
+              "description": "Enthält das vollständige RDF-Dokument im XML-Format."
+            }
+          }
+        },
+        "opendata": {
+          "type": "object",
+          "unevaluatedProperties": false,
+          "properties": {
+            "landing_page": {
+              "type": "string"
+            },
+            "legal_basis": {
+              "type": "string"
+            },
+            "distributions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "unevaluatedProperties": false,
+                "properties": {
+                  "format": {
+                    "type": "string"
+                  },
+                  "access_url": {
+                    "type": "string"
+                  },
+                  "modified": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "license": {
+                    "type": "object",
+                    "unevaluatedProperties": false,
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "attribution_by_text": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "languages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "availability": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "political_geocoding_level": {
+              "type": "string",
+              "description": "Werte kommen aus der Katalog-Codeliste 20006. TODO enum verwenden oder flexibel bleiben?"
+            }
+          }
+        }
+      }
+    }
+  }
 }
