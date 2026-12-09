@@ -1,6 +1,7 @@
 """Generate HTML documentation for each YAML schema in src/."""
 
 import argparse
+import copy
 import re
 import shutil
 import sys
@@ -12,12 +13,74 @@ from pathlib import Path
 import yaml
 from json_schema_for_humans.generate import generate_from_filename
 from json_schema_for_humans.generation_configuration import GenerationConfiguration
+from json_schema_for_humans.schema.schema_node import SchemaNode
 
 sys.path.insert(0, str(Path(__file__).parent))
 from html_common import render_page, _breadcrumb
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT_DIR / "src"
+
+
+def _copy_schema_subtree_with_prefixed_ids(node, old_prefix, new_prefix, copies=None):
+    """Copy a schema subtree, changing IDs rooted at the referenced node to the ref's ID."""
+    if node is None:
+        return None
+
+    if copies is None:
+        copies = {}
+    if id(node) in copies:
+        return copies[id(node)]
+
+    cloned = copy.copy(node)
+    copies[id(node)] = cloned
+    if cloned.html_id == old_prefix or cloned.html_id.startswith(old_prefix + "_"):
+        cloned.html_id = new_prefix + cloned.html_id[len(old_prefix):]
+    # A cached merged node still points into the original subtree; nested refs can rebuild lazily.
+    cloned._refers_to_merged = None
+
+    for attribute in (
+        "keywords",
+        "properties",
+        "pattern_properties",
+        "additional_properties",
+        "array_items",
+        "array_items_def",
+        "array_additional_items_def",
+        "tuple_validation_items",
+    ):
+        children = getattr(node, attribute)
+        if isinstance(children, dict):
+            children = {key: _copy_schema_subtree_with_prefixed_ids(value, old_prefix, new_prefix, copies)
+                        for key, value in children.items()}
+        elif isinstance(children, list):
+            children = [_copy_schema_subtree_with_prefixed_ids(value, old_prefix, new_prefix, copies)
+                        for value in children]
+        else:
+            children = _copy_schema_subtree_with_prefixed_ids(children, old_prefix, new_prefix, copies)
+        setattr(cloned, attribute, children)
+
+    return cloned
+
+
+def _refers_to_merged_with_unique_ids(node):
+    """Patch json-schema-for-humans' shallow ref merge so copied tabs have unique IDs."""
+    if node._refers_to_merged is not None:
+        return node._refers_to_merged
+    if not node.refers_to:
+        return None
+
+    merged = node.refers_to._merge_node(node)
+    if node.refers_to.html_id != node.html_id:
+        merged = _copy_schema_subtree_with_prefixed_ids(
+            merged, node.refers_to.html_id, node.html_id
+        )
+    node._refers_to_merged = merged
+    return merged
+
+
+# json-schema-for-humans 1.5.1 shallow-copies referenced nodes, preserving their IDs.
+SchemaNode.refers_to_merged = property(_refers_to_merged_with_unique_ids)
 
 
 def get_version():
