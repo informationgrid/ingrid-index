@@ -1,0 +1,50 @@
+{
+  "$schema": "https://schema.ingrid-oss.eu/index/draft/schema/index-umweltnavi.json",
+  "id": "umweltnavi-ingrid-upsh-example",
+  "title": "UmweltNavi and InGrid UPSH example",
+  "metadata": {
+    "data_type": "UMWELTNAVI",
+    "created": null,
+    "modified": null,
+    "datasource": {
+      "id": "source",
+      "name": "Example source",
+      "type": "json"
+    }
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "geometry_context": [
+      {
+        "type": "geometry",
+        "name": "area",
+        "feature_type": "scalar",
+        "data_type": "number",
+        "min": 0,
+        "max": 100,
+        "unit": "km2",
+        "attributes": [
+          {
+            "key": "category",
+            "value": "protected"
+          }
+        ]
+      }
+    ]
+  },
+  "umweltnavi": {
+    "document_type": "object",
+    "oid": "example-1",
+    "part": 0,
+    "category": {
+      "name": "Environment",
+      "slug": "environment"
+    },
+    "import_ref": {
+      "original": 1
+    },
+    "source_id": "example"
+  }
+}

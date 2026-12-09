@@ -1,0 +1,13 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-upsh.json",
+  "id": "wrong-data-type-example",
+  "title": "Wrong data type",
+  "metadata": {
+    "data_type": "ADDRESS",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  }
+}

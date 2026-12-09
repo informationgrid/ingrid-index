@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.ingrid-oss.eu/index/draft/schema/index-umweltnavi.json",
+  "id": "umweltnavi-unknown-upsh-property-example",
+  "title": "UmweltNavi with unknown UPSH property",
+  "metadata": {
+    "data_type": "UMWELTNAVI",
+    "created": null,
+    "modified": null,
+    "datasource": {
+      "id": "source",
+      "name": "Example source",
+      "type": "json"
+    }
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "unknown": true
+  },
+  "umweltnavi": {
+    "document_type": "object",
+    "oid": "example-1",
+    "part": 0,
+    "category": {
+      "name": "Environment",
+      "slug": "environment"
+    },
+    "import_ref": {
+      "original": 1
+    },
+    "source_id": "example"
+  }
+}

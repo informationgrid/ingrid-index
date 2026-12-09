@@ -1,0 +1,20 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-upsh.json",
+  "id": "wrong-min-type-example",
+  "title": "Wrong minimum type",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "geometry_context": [
+      {
+        "min": "0"
+      }
+    ]
+  }
+}

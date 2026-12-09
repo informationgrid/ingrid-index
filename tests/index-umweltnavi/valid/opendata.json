@@ -1,5 +1,5 @@
 {
-  "$schema": "https://example.com/schemas/index-umweltnavi.json",
+  "$schema": "https://schema.ingrid-oss.eu/index/draft/schema/index-umweltnavi.json",
   "id": "umweltnavi-opendata-example",
   "title": "UmweltNavi and OpenData example",
   "metadata": {

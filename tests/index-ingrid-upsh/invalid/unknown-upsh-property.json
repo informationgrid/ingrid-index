@@ -1,0 +1,16 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-upsh.json",
+  "id": "unknown-upsh-property-example",
+  "title": "Unknown UPSH property",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "unknown": true
+  }
+}

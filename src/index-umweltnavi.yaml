@@ -23,7 +23,28 @@ oneOf:
           anyOf:
             - required: [ address ]
             - required: [ opendata ]
+            - required: [ upsh ]
       - $ref: ./index-ingrid.yaml#/$defs/InGrid
+      - title: Metadata
+        properties:
+          metadata:
+            allOf:
+              - $ref: ./parts/core.yaml#/$defs/Metadata
+                title: Core-Metadata
+              - $ref: ./index-ingrid.yaml#/$defs/InGrid/properties/metadata
+                title: InGrid-Metadata
+              - $ref: "#/$defs/UmweltNavi/properties/metadata"
+                title: UmweltNavi-Metadata
+            unevaluatedProperties: false
+  - title: UmweltNavi + InGrid UPSH
+    allOf:
+      - required: [ upsh ]
+      - not:
+          anyOf:
+            - required: [ address ]
+            - required: [ opendata ]
+      - $ref: ./index-ingrid.yaml#/$defs/InGrid
+      - $ref: ./index-ingrid-upsh.yaml#/$defs/UPSH
       - title: Metadata
         properties:
           metadata:

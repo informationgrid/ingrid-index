@@ -1,0 +1,64 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: InGrid Index - InGrid-UPSH
+type: object
+unevaluatedProperties: false
+allOf:
+  - $ref: ./parts/core.yaml
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
+  - $ref: ./index-ingrid.yaml#/$defs/InGrid
+  - $ref: "#/$defs/UPSH"
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+      - $ref: ./index-ingrid.yaml#/$defs/InGrid/properties/metadata
+      - properties:
+          data_type:
+            type: string
+            const: INGRID
+    unevaluatedProperties: false
+$defs:
+  UPSH:
+    type: object
+    title: InGrid-UPSH
+    properties:
+      upsh:
+        type: object
+        unevaluatedProperties: false
+        properties:
+          geometry_context:
+            type: array
+            title: Geometry Context
+            items:
+              type: object
+              properties:
+                type:
+                  type: string
+                name:
+                  type: string
+                feature_type:
+                  type: string
+                  enum:
+                    - scalar
+                    - nominal
+                    - other
+                data_type:
+                  type: string
+                description:
+                  type: string
+                min:
+                  type: number
+                max:
+                  type: number
+                unit:
+                  type: string
+                attributes:
+                  type: array
+                  title: Attributes
+                  items:
+                    type: object
+                    properties:
+                      key:
+                        type: string
+                      value:
+                        type: string

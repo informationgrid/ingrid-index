@@ -1,0 +1,20 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-upsh.json",
+  "id": "wrong-feature-type-example",
+  "title": "Wrong feature type",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "geometry_context": [
+      {
+        "feature_type": "raster"
+      }
+    ]
+  }
+}

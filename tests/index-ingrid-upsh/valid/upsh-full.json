@@ -1,0 +1,33 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid-upsh.json",
+  "id": "ingrid-upsh-full-example",
+  "title": "InGrid UPSH example",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  },
+  "upsh": {
+    "geometry_context": [
+      {
+        "type": "geometry",
+        "name": "area",
+        "feature_type": "scalar",
+        "data_type": "number",
+        "description": "Area of the feature",
+        "min": 0,
+        "max": 100,
+        "unit": "km2",
+        "attributes": [
+          {
+            "key": "category",
+            "value": "protected"
+          }
+        ]
+      }
+    ]
+  }
+}
