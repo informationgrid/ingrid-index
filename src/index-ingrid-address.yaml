@@ -19,13 +19,23 @@ type: object
 unevaluatedProperties: false
 allOf:
   - $ref: ./parts/core.yaml
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
   - $ref: "#/$defs/Address"
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+      - properties:
+          data_type:
+            type: string
+            const: ADDRESS
+            description: "Definiert das Index-Dokument als Adresse."
+    unevaluatedProperties: false
 $defs:
   Address:
     type: object
     title: Address
     required: [ contacts, address ]
-    unevaluatedProperties: false
     properties:
       id:
         x-transform:
@@ -35,16 +45,7 @@ $defs:
             `gmd:identificationInfo/*/gmd:pointOfContact/gmd:CI_ResponsibleParty/@uuid`
       metadata:
         description: Angaben zur Adresse statt zum Metadatensatz.
-        unevaluatedProperties: false
-        allOf:
-          - $ref: ./parts/core.yaml#/$defs/Metadata
-          - type: object
-            title: Address Metadata
-            properties:
-              data_type:
-                type: string
-                const: ADDRESS
-                description: "Definiert das Index-Dokument als Adresse."
+        $ref: ./parts/core.yaml#/$defs/Metadata
       title:
         x-transform:
           iso19139-2007: |

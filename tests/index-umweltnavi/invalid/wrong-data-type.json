@@ -1,0 +1,28 @@
+{
+  "$schema": "https://example.com/schemas/index-umweltnavi.json",
+  "id": "wrong-data-type-example",
+  "title": "Wrong data type",
+  "metadata": {
+    "data_type": "ADDRESS",
+    "created": null,
+    "modified": null,
+    "datasource": {
+      "id": "source",
+      "name": "Example source",
+      "type": "json"
+    }
+  },
+  "umweltnavi": {
+    "document_type": "object",
+    "oid": "example-1",
+    "part": 0,
+    "category": {
+      "name": "Environment",
+      "slug": "environment"
+    },
+    "import_ref": {
+      "original": 1
+    },
+    "source_id": "example"
+  }
+}

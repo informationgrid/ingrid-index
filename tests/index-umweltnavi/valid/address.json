@@ -1,0 +1,42 @@
+{
+  "$schema": "https://example.com/schemas/index-umweltnavi.json",
+  "id": "umweltnavi-address-example",
+  "title": "UmweltNavi and Address example",
+  "metadata": {
+    "data_type": "UMWELTNAVI",
+    "created": null,
+    "modified": null,
+    "datasource": {
+      "id": "source",
+      "name": "Example source",
+      "type": "json"
+    }
+  },
+  "contacts": [
+    {
+      "role": "self",
+      "communications": [
+        {
+          "type": "email",
+          "value": "info@example.org"
+        }
+      ]
+    }
+  ],
+  "address": {
+    "document_type": "InGridOrganisationDoc"
+  },
+  "umweltnavi": {
+    "document_type": "object",
+    "oid": "example-1",
+    "part": 0,
+    "category": {
+      "name": "Environment",
+      "slug": "environment"
+    },
+    "import_ref": {
+      "original": 1
+    },
+    "source_id": "example"
+  }
+}

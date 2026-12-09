@@ -1,15 +1,29 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: https://example.com/schemas/1.0.0/dcat.yaml
 title: InGrid Index - InGrid-BAW
 type: object
+unevaluatedProperties: false
 allOf:
-  - $ref: ./index-ingrid.yaml
+  - $ref: ./parts/core.yaml
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
+  - $ref: ./index-ingrid.yaml#/$defs/InGrid
   - type: object
     title: InGrid-BAW
     properties:
 
       baw:
+        type: object
+        unevaluatedProperties: false
         properties:
           test:
             type: string
             description: "Dies ist ein Test"
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+      - $ref: ./index-ingrid.yaml#/$defs/InGrid/properties/metadata
+      - properties:
+          data_type:
+            type: string
+            const: INGRID
+    unevaluatedProperties: false

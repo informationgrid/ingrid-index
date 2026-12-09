@@ -1,5 +1,4 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: https://example.com/schemas/1.0.0/dcat.yaml
 title: InGrid Index - OpenData
 description: |
   Schema for InGrid Index - OpenData
@@ -10,12 +9,20 @@ description: |
   * ist HVD, sobald mindestens eine Open Data Kategorie vorhanden ist
   * 
   
-
 type: object
 unevaluatedProperties: false
 allOf:
   - $ref: ./parts/core.yaml
-  - type: object
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
+  - $ref: "#/$defs/OpenData"
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+    unevaluatedProperties: false
+$defs:
+  OpenData:
+    type: object
     title: OpenData
     properties:
       exports:
@@ -82,6 +89,7 @@ allOf:
                 > Eine `dcat:Distribution` je Eintrag.
             items:
               type: object
+              unevaluatedProperties: false
               properties:
                 format:
                   type: string

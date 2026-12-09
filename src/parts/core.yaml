@@ -514,7 +514,6 @@ $defs:
   SpatialItem:
     title: Spatial Core
     type: object
-    unevaluatedProperties: false
     properties:
       name:
         type: string
@@ -647,9 +646,17 @@ $defs:
       - required: [ "wkt" ]
       - required: [ "toponym" ]
       - required: [ "administrative" ]
+  StrictSpatials:
+    type: object
+    properties:
+      spatials:
+        type: array
+        items:
+          allOf:
+            - $ref: "#/$defs/SpatialItem"
+          unevaluatedProperties: false
   Metadata:
     type: object
-    unevaluatedProperties: false
     properties:
       data_type:
         type: string

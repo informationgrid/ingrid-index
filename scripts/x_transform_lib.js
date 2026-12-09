@@ -236,6 +236,9 @@ class Repo {
         visit(target.node, target.file, target.pointer, fieldPath, childPrefix, stack);
       }
       (node.allOf || []).forEach((sub, i) => visit(sub, file, `${pointer}/allOf/${i}`, fieldPath, childPrefix, stack));
+      for (const k of ["oneOf", "anyOf"]) {
+        (node[k] || []).forEach((sub, i) => visit(sub, file, `${pointer}/${k}/${i}`, fieldPath, childPrefix, stack));
+      }
       for (const k of ["then", "else"]) {
         visit(node[k], file, `${pointer}/${k}`, fieldPath, childPrefix, stack);
       }

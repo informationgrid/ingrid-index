@@ -1,0 +1,36 @@
+{
+  "$schema": "https://example.com/schemas/index-umweltnavi.json",
+  "id": "umweltnavi-opendata-example",
+  "title": "UmweltNavi and OpenData example",
+  "metadata": {
+    "data_type": "UMWELTNAVI",
+    "created": null,
+    "modified": null,
+    "datasource": {
+      "id": "source",
+      "name": "Example source",
+      "type": "json"
+    }
+  },
+  "opendata": {
+    "distributions": [
+      {
+        "format": "CSV",
+        "access_url": "https://example.org/data.csv"
+      }
+    ]
+  },
+  "umweltnavi": {
+    "document_type": "object",
+    "oid": "example-1",
+    "part": 0,
+    "category": {
+      "name": "Environment",
+      "slug": "environment"
+    },
+    "import_ref": {
+      "original": 1
+    },
+    "source_id": "example"
+  }
+}

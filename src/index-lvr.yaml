@@ -3,6 +3,7 @@ title: InGrid Index - LVR
 type: object
 allOf:
   - $ref: ./parts/core.yaml
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
   - type: object
     title: LVR
     properties:
@@ -127,3 +128,8 @@ allOf:
                 type: string
               display_url:
                 type: string
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+    unevaluatedProperties: false

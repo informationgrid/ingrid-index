@@ -5,7 +5,7 @@
   "homepage": "https://schema.ingrid-oss.eu/index",
   "scripts": {
     "check": "node scripts/x_transform.js check",
-    "test": "npm run check",
+    "test": "npm run check && node scripts/validate_examples.js",
     "build:schemas": "node scripts/build_schemas.js",
     "build:docs": "python scripts/build_docs.py",
     "build": "npm run check && npm run build:schemas && npm run build:docs"

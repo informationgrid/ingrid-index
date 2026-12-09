@@ -1,5 +1,4 @@
 $schema: https://json-schema.org/draft/2020-12/schema
-$id: https://example.com/schemas/1.0.0/dcat.yaml
 title: InGrid Index - InGrid
 description: |
   Dies ist das JSON-Schema für den InGrid-Index.
@@ -13,7 +12,21 @@ type: object
 unevaluatedProperties: false
 allOf:
   - $ref: ./parts/core.yaml
+  - $ref: ./parts/core.yaml#/$defs/StrictSpatials
   - $ref: "#/$defs/InGrid"
+properties:
+  metadata:
+    allOf:
+      - $ref: ./parts/core.yaml#/$defs/Metadata
+      - $ref: "#/$defs/InGrid/properties/metadata"
+      - properties:
+          data_type:
+            type: string
+            const: INGRID
+            x-transform:
+              iso19139-2007: |
+                Kein Gegenstück in ISO 19139:2007. Konstant `INGRID`.
+    unevaluatedProperties: false
 $defs:
   InGrid:
     type: object
@@ -31,7 +44,6 @@ $defs:
       metadata:
         type: object
         description: "Enthält zusätzliche Metadaten zum Datensatz."
-        unevaluatedProperties: false
         allOf:
           - $ref: ./parts/core.yaml#/$defs/Metadata
           - type: object
@@ -39,12 +51,6 @@ $defs:
             properties:
               data_type:
                 type: string
-                enum:
-                  - INGRID
-                  - UMWELTNAVI
-                x-transform:
-                  iso19139-2007: |
-                    Kein Gegenstück in ISO 19139:2007. Konstant `INGRID`.
               partner:
                 type: string
                 description: Der Partner der Datenquelle als Kürzel. Siehe auch Codeliste 110.

@@ -4,9 +4,88 @@ type: object
 unevaluatedProperties: false
 allOf:
   - $ref: ./parts/core.yaml
-  - $ref: ./index-ingrid.yaml#/$defs/InGrid
-    title: InGrid
+  - $ref: "#/$defs/UmweltNavi"
   - type: object
+    title: Spatials
+    properties:
+      spatials:
+        type: array
+        items:
+          allOf:
+            - $ref: ./parts/core.yaml#/$defs/SpatialItem
+            - $ref: "#/$defs/UmweltNaviSpatial"
+          unevaluatedProperties: false
+oneOf:
+  - title: UmweltNavi + InGrid
+    allOf:
+      - not:
+          anyOf:
+            - required: [ address ]
+            - required: [ opendata ]
+      - $ref: ./index-ingrid.yaml#/$defs/InGrid
+      - properties:
+          metadata:
+            allOf:
+              - $ref: ./parts/core.yaml#/$defs/Metadata
+              - $ref: ./index-ingrid.yaml#/$defs/InGrid/properties/metadata
+              - $ref: "#/$defs/UmweltNavi/properties/metadata"
+            unevaluatedProperties: false
+  - title: UmweltNavi + Address
+    allOf:
+      - required: [ address ]
+      - not:
+          required: [ opendata ]
+      - $ref: ./index-ingrid-address.yaml#/$defs/Address
+      - properties:
+          metadata:
+            allOf:
+              - $ref: ./parts/core.yaml#/$defs/Metadata
+              - $ref: ./index-ingrid-address.yaml#/$defs/Address/properties/metadata
+              - $ref: "#/$defs/UmweltNavi/properties/metadata"
+            unevaluatedProperties: false
+  - title: UmweltNavi + OpenData
+    allOf:
+      - required: [ opendata ]
+      - not:
+          required: [ address ]
+      - $ref: ./index-opendata.yaml#/$defs/OpenData
+      - properties:
+          metadata:
+            allOf:
+              - $ref: ./parts/core.yaml#/$defs/Metadata
+              - $ref: "#/$defs/UmweltNavi/properties/metadata"
+            unevaluatedProperties: false
+$defs:
+  UmweltNaviSpatial:
+    type: object
+    title: UmweltNavi Spatial
+    properties:
+      bounds:
+        type: object
+        $ref: ./parts/shared-types.yaml#/$defs/GeoShape
+        description: Wird für Geo-Queries verwendet, für Abfragen in der Art "Schneidet die Bounding Box des Objekts einen Umkreis um den Standpunkt?"
+      centroid:
+        type: object
+        description: Schwerpunkt der Geometrie
+        $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
+      inside_point:
+        type: object
+        description: Punkt innerhalb der Geometrie, der dem Schwerpunkt am nächsten liegt.
+        $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
+      geometry_points:
+        type: array
+        description: Geometrie als Punkte, wird für Distanz Berechnung verwendet (geo_distance
+          Sortierung funktioniert nicht mit geo_shape)
+        $comment: 'Ehemaliges Indexfeld: location_points'
+        items:
+          type: object
+          $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
+      outline:
+        type: object
+        $ref: ./parts/shared-types.yaml#/$defs/GeoShape
+        description: Outline für die Darstellung, ggf. reduzierte Geometrie
+  UmweltNavi:
+    type: object
     title: UmweltNavi
     properties:
       metadata:
@@ -22,41 +101,6 @@ allOf:
         required:
           - data_type
           - datasource
-      spatials:
-        type: array
-        items:
-          type: object
-          unevaluatedProperties: false
-          allOf:
-            - type: object
-              $ref: "./parts/core.yaml#/$defs/SpatialItem"
-            - type: object
-              title: UmweltNavi Spatial
-              properties:
-                bounds:
-                  type: object
-                  $ref: ./parts/shared-types.yaml#/$defs/GeoShape
-                  description: Wird für Geo-Queries verwendet, für Abfragen in der Art "Schneidet die Bounding Box des Objekts einen Umkreis um den Standpunkt?"
-                centroid:
-                  type: object
-                  description: Schwerpunkt der Geometrie
-                  $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
-                inside_point:
-                  type: object
-                  description: Punkt innerhalb der Geometrie, der dem Schwerpunkt am nächsten liegt.
-                  $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
-                geometry_points:
-                  type: array
-                  description: Geometrie als Punkte, wird für Distanz Berechnung verwendet (geo_distance
-                    Sortierung funktioniert nicht mit geo_shape)
-                  $comment: 'Ehemaliges Indexfeld: location_points'
-                  items:
-                    type: object
-                    $ref: ./parts/shared-types.yaml#/$defs/GeoPoint
-                outline:
-                  type: object
-                  $ref: ./parts/shared-types.yaml#/$defs/GeoShape
-                  description: Outline für die Darstellung, ggf. reduzierte Geometrie
       umweltnavi:
         type: object
         description: All field for umweltnavi
@@ -596,7 +640,6 @@ allOf:
     required:
       - metadata
       - umweltnavi
-$defs:
   UmweltNaviSourceAttributes:
     type: object
     title: Zusätzliche Informationen

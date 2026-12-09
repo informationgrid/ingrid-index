@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/index-opendata.json",
+  "id": "opendata-example",
+  "title": "Unknown distribution property",
+  "metadata": {
+    "data_type": "OPENDATA",
+    "created": null,
+    "modified": null
+  },
+  "opendata": {
+    "distributions": [
+      {
+        "format": "CSV",
+        "unexpected": true
+      }
+    ]
+  }
+}
