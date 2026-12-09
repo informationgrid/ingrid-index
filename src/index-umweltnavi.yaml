@@ -18,17 +18,22 @@ allOf:
 oneOf:
   - title: UmweltNavi + InGrid
     allOf:
-      - not:
+      - title: Only InGrid
+        not:
           anyOf:
             - required: [ address ]
             - required: [ opendata ]
       - $ref: ./index-ingrid.yaml#/$defs/InGrid
-      - properties:
+      - title: Metadata
+        properties:
           metadata:
             allOf:
               - $ref: ./parts/core.yaml#/$defs/Metadata
+                title: Core-Metadata
               - $ref: ./index-ingrid.yaml#/$defs/InGrid/properties/metadata
+                title: InGrid-Metadata
               - $ref: "#/$defs/UmweltNavi/properties/metadata"
+                title: UmweltNavi-Metadata
             unevaluatedProperties: false
   - title: UmweltNavi + Address
     allOf:
@@ -616,14 +621,16 @@ $defs:
             type: boolean
             description: Beschreibt, ob das Objekt Details (Bilder, Text, Links, Relationen, Statistiken oder Sammlungen) enthält
         allOf:
-          - if:
+          - title: Type is object
+            if:
               properties:
                 document_type:
                   const: object
             then:
               required:
                 - source_id
-          - if:
+          - title: Type is map
+            if:
               properties:
                 document_type:
                   const: map
