@@ -8,8 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `index-ingrid.yaml`: added `content_type` (content type of the reference) to `references[]` items.
+- `index-ingrid.yaml`: added `temporal.data` (type, date, date range and interval kinds of the data's
+  temporal reference).
 
 ### Changed
+- `parts/core.yaml`: `ReferenceItem` is no longer closed itself; new `$defs/StrictReferences` closes
+  `references[]` items for profiles without extensions (`index-opendata`, `index-ingrid-address`, `index-lvr`,
+  and the address/opendata branches of `index-umweltnavi`).
 
 ### Fixed
 

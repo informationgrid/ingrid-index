@@ -62,6 +62,7 @@ oneOf:
       - not:
           required: [ opendata ]
       - $ref: ./index-ingrid-address.yaml#/$defs/Address
+      - $ref: ./parts/core.yaml#/$defs/StrictReferences
       - properties:
           metadata:
             allOf:
@@ -75,6 +76,7 @@ oneOf:
       - not:
           required: [ address ]
       - $ref: ./index-opendata.yaml#/$defs/OpenData
+      - $ref: ./parts/core.yaml#/$defs/StrictReferences
       - properties:
           metadata:
             allOf:

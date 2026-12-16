@@ -1,0 +1,19 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid.json",
+  "id": "ingrid-references-example",
+  "title": "InGrid references example",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "references": [
+    {
+      "url": "https://example.org/data.zip",
+      "unknown": "value"
+    }
+  ],
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  }
+}

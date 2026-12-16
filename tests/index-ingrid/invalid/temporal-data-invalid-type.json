@@ -1,0 +1,18 @@
+{
+  "$schema": "https://example.com/schemas/index-ingrid.json",
+  "id": "ingrid-temporal-example",
+  "title": "InGrid temporal example",
+  "metadata": {
+    "data_type": "INGRID",
+    "created": null,
+    "modified": null
+  },
+  "temporal": {
+    "data": {
+      "type": "since"
+    }
+  },
+  "ingrid": {
+    "document_type": "InGridGeoDataset"
+  }
+}

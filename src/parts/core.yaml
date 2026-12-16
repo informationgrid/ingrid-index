@@ -131,6 +131,10 @@ properties:
     items:
       unevaluatedProperties: false
       properties:
+        id:
+          type: string
+          description: Referenz-ID auf einen Kontakt, üblicherweise eine UUID
+          example: "0b114942-db3b-4a99-bd22-8990d8a69fc5"
         role:
           type: string
           x-transform:
@@ -447,6 +451,11 @@ properties:
             - iso_topic
       required:
       - term
+  tags:
+    type: array
+    description: "Enthält Tags, die den Metadatensatz beschreiben"
+    items:
+      type: string
   references:
     type: array
     description: "Enthält Verweise zu externen Ressourcen oder Downloads, die mit dem Datensatz verbunden sind. Hier können auch URLs zu getCapabilities-Anfragen angegeben werden."
@@ -517,7 +526,7 @@ $defs:
     properties:
       name:
         type: string
-        description: Kann einen Namen oder eine ID gür eine Geometrie enthalten.
+        description: Kann einen Namen oder eine ID für eine Geometrie enthalten.
         x-transform:
           iso19139-2007: |
             Kein Gegenstück in ISO 19139:2007.
@@ -654,6 +663,15 @@ $defs:
         items:
           allOf:
             - $ref: "#/$defs/SpatialItem"
+          unevaluatedProperties: false
+  StrictReferences:
+    type: object
+    properties:
+      references:
+        type: array
+        items:
+          allOf:
+            - $ref: "#/$defs/ReferenceItem"
           unevaluatedProperties: false
   Metadata:
     type: object
@@ -808,7 +826,6 @@ $defs:
       - modified
   ReferenceItem:
     type: object
-    unevaluatedProperties: false
     properties:
       url:
         type: string

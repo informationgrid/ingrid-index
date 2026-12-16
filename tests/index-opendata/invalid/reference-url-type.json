@@ -1,0 +1,16 @@
+{
+  "$schema": "https://example.com/schemas/index-opendata.json",
+  "id": "opendata-example",
+  "title": "OpenData example",
+  "metadata": {
+    "data_type": "OPENDATA",
+    "created": null,
+    "modified": null
+  },
+  "references": [
+    {
+      "url": "https://example.org/data.csv",
+      "url_type": "text/csv"
+    }
+  ]
+}

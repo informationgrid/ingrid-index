@@ -4,6 +4,7 @@ type: object
 allOf:
   - $ref: ./parts/core.yaml
   - $ref: ./parts/core.yaml#/$defs/StrictSpatials
+  - $ref: ./parts/core.yaml#/$defs/StrictReferences
   - type: object
     title: LVR
     properties:

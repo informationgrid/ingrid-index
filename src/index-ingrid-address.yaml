@@ -20,6 +20,7 @@ unevaluatedProperties: false
 allOf:
   - $ref: ./parts/core.yaml
   - $ref: ./parts/core.yaml#/$defs/StrictSpatials
+  - $ref: ./parts/core.yaml#/$defs/StrictReferences
   - $ref: "#/$defs/Address"
 properties:
   metadata:
