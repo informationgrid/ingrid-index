@@ -7708,23 +7708,97 @@
           "type": "object",
           "title": "OpenData",
           "properties": {
-            "exports": {
-              "unevaluatedProperties": false,
-              "properties": {
-                "rdf": {
-                  "type": "string",
-                  "description": "Enthält das vollständige RDF-Dokument im XML-Format."
-                }
-              }
-            },
-            "opendata": {
+            "temporal": {
               "type": "object",
+              "description": "Enthält zusätzliche Informationen zur Aktualität des Datensatzes, einschließlich Status, Pflegeintervall und benutzerdefinierten Pflegeintervall.",
               "unevaluatedProperties": false,
-              "properties": {
-                "temporal": {
+              "allOf": [
+                {
                   "type": "object",
-                  "unevaluatedProperties": false,
+                  "unevaluatedProperties": true,
                   "properties": {
+                    "data_temporal": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "unevaluatedProperties": false,
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "Datum des Ereignisses"
+                          },
+                          "date_range": {
+                            "type": "object",
+                            "title": "Zeitabschnitt",
+                            "description": "Zeitabschnitt des Ereignis. Diese Angabe ist optimiert für die Verwendung in Elasticsearch, welches den Typ \"date_range\" unterstützt und optimiert abgefragt werden kann.",
+                            "unevaluatedProperties": false,
+                            "properties": {
+                              "gte": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "Startdatum der Zeitangabe"
+                              },
+                              "lte": {
+                                "type": "string",
+                                "format": "date-time",
+                                "description": "Enddatum der Zeitangabe"
+                              }
+                            }
+                          },
+                          "date_text": {
+                            "type": "string",
+                            "description": "Wird verwendet, wenn der Wert nicht in eine gültige DateRange Übertragbar ist",
+                            "examples": [
+                              "Sommer 2010"
+                            ]
+                          },
+                          "date_type": {
+                            "type": "string",
+                            "description": "Typ der Zeitangabe",
+                            "enum": [
+                              "created",
+                              "last_updated",
+                              "first_published"
+                            ]
+                          }
+                        },
+                        "oneOf": [
+                          {
+                            "required": [
+                              "date"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "date_range"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "date_text"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "title": "InGrid Temporal",
+                  "properties": {
+                    "accrual_periodicity": {
+                      "type": "string",
+                      "description": "Die Aktualisierungsfrequenz des Datensatzes"
+                    },
+                    "accrual_periodicity_ref_uri": {
+                      "type": "string",
+                      "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                      "examples": [
+                        "/codelist/1234/3"
+                      ]
+                    },
                     "data": {
                       "type": "object",
                       "description": "Zeitbezug der Daten, wie er im InGrid-Editor erfasst wurde.",
@@ -7781,7 +7855,22 @@
                       }
                     }
                   }
-                },
+                }
+              ]
+            },
+            "exports": {
+              "unevaluatedProperties": false,
+              "properties": {
+                "rdf": {
+                  "type": "string",
+                  "description": "Enthält das vollständige RDF-Dokument im XML-Format."
+                }
+              }
+            },
+            "opendata": {
+              "type": "object",
+              "unevaluatedProperties": false,
+              "properties": {
                 "landing_page": {
                   "type": "string"
                 },
@@ -7846,17 +7935,6 @@
                 "quality_process_uri": {
                   "type": "string",
                   "description": "Eine URI, die auf den Prozess zur Qualitätssicherung des Datensatzes verweist. Es handelt sich idealerweise um die URL einer Webseite."
-                },
-                "accrual_periodicity": {
-                  "type": "string",
-                  "description": "Die Aktualisierungsfrequenz des Datensatzes"
-                },
-                "accrual_periodicity_ref_uri": {
-                  "type": "string",
-                  "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
-                  "examples": [
-                    "/codelist/1234/3"
-                  ]
                 }
               }
             }
