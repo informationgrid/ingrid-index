@@ -125,39 +125,7 @@ $defs:
                 examples:
                   - 60
               data:
-                type: object
-                description: "Zeitbezug der Daten, wie er im InGrid-Editor erfasst wurde."
-                unevaluatedProperties: false
-                properties:
-                  type:
-                    type: string
-                    description: "Art des Zeitbezugs: Zeitraum (`range`), Zeitpunkt (`at`) oder keine Angabe (`none`)."
-                    enum: [ "range", "at", "none" ]
-                  date:
-                    type: string
-                    format: date-time
-                    description: "Zeitpunkt, bei `type` `at`."
-                  date_range:
-                    type: object
-                    description: "Zeitraum, bei `type` `range`."
-                    unevaluatedProperties: false
-                    properties:
-                      start:
-                        type: string
-                        format: date-time
-                        description: "Beginn des Zeitraums."
-                      end:
-                        type: string
-                        format: date-time
-                        description: "Ende des Zeitraums."
-                  interval_from:
-                    type: string
-                    description: "Art des Beginns: festes Datum (`date`) oder nicht verfügbar (`not-available`)."
-                    enum: [ "date", "not-available" ]
-                  interval_to:
-                    type: string
-                    description: "Art des Endes: festes Datum (`date`), fortlaufend (`continuously`) oder nicht verfügbar (`not-available`)."
-                    enum: [ "date", "continuously", "not-available" ]
+                $ref: ./parts/shared-types.yaml#/$defs/TemporalData
       references:
         type: array
         items:

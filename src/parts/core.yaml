@@ -134,7 +134,8 @@ properties:
         id:
           type: string
           description: Referenz-ID auf einen Kontakt, üblicherweise eine UUID
-          example: "0b114942-db3b-4a99-bd22-8990d8a69fc5"
+          examples:
+            - "0b114942-db3b-4a99-bd22-8990d8a69fc5"
         role:
           type: string
           x-transform:
