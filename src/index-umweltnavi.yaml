@@ -18,7 +18,7 @@ allOf:
 oneOf:
   - title: UmweltNavi + InGrid
     allOf:
-      - title: Only InGrid
+      - title: Exclude other types
         not:
           anyOf:
             - required: [ address ]
@@ -38,12 +38,15 @@ oneOf:
             unevaluatedProperties: false
   - title: UmweltNavi + InGrid UPSH
     allOf:
-      - required: [ upsh ]
-      - not:
+      - title: Required upsh-field
+        required: [ upsh ]
+      - title: Exclude other types
+        not:
           anyOf:
             - required: [ address ]
             - required: [ opendata ]
       - $ref: ./index-ingrid.yaml#/$defs/InGrid
+        type: object
       - $ref: ./index-ingrid-upsh.yaml#/$defs/UPSH
       - title: Metadata
         properties:
@@ -58,9 +61,13 @@ oneOf:
             unevaluatedProperties: false
   - title: UmweltNavi + Address
     allOf:
-      - required: [ address ]
-      - not:
-          required: [ opendata ]
+      - title: Required address-field
+        required: [ address ]
+      - title: Exclude other types
+        not:
+          anyOf:
+            - required: [ opendata ]
+            - required: [ upsh ]
       - $ref: ./index-ingrid-address.yaml#/$defs/Address
       - $ref: ./parts/core.yaml#/$defs/StrictReferences
       - properties:

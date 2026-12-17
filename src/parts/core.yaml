@@ -17,8 +17,8 @@ properties:
 
         > Lesen: ohne `dct:identifier` die IRI der Ressource.
     examples:
-    - Für UMWELTNAVI <oid>-<part> i.e. 'nlwkn-dsk-4922-21000-0'
-    - For InGrid Editor i.e. 'd43dad1f-a19f-4043-bca4-447cf5e7cabb'
+      - Für UMWELTNAVI <oid>-<part> i.e. 'nlwkn-dsk-4922-21000-0'
+      - For InGrid Editor i.e. 'd43dad1f-a19f-4043-bca4-447cf5e7cabb'
   $schema:
     type: string
     description: Enthält die URL des JSON-Schemas, das für die Validierung verwendet wird.
@@ -45,7 +45,7 @@ properties:
     type: string
   title:
     type: string
-    description: | 
+    description: |
       Der Titel des Datensatzes.
     x-transform:
       iso19139-2007: |
@@ -57,7 +57,7 @@ properties:
 
         `dct:title`
   description:
-    description: | 
+    description: |
       Die Beschreibung des Datensatzes.
     x-transform:
       iso19139-2007: |
@@ -379,9 +379,8 @@ properties:
         > Lesen: nur IRIs von Koordinatenreferenzsystemen. Schreiben: andere Werte unverändert als IRI.
     items:
       type: string
-      examples: [
-        "EPSG:25832"
-      ]
+      examples:
+        - "EPSG:25832"
   temporal:
     description: Gültigkeitsdatumsbereich der beschriebenen Daten
     $ref: ./shared-types.yaml#/$defs/Temporal
@@ -442,7 +441,7 @@ properties:
           description: Eindeutiger Identifier des Keywords bezüglich der Quelle oder
             auch  URL-freundliche Form des Keywords (Slug)
           examples:
-          - 'wk000680'
+            - 'wk000680'
         source:
           type: string
           description: Quelle des Keywords
@@ -451,7 +450,7 @@ properties:
             - umthes
             - iso_topic
       required:
-      - term
+        - term
   tags:
     type: array
     description: "Enthält Tags, die den Metadatensatz beschreiben"
@@ -516,10 +515,10 @@ properties:
     description: Hier werden die zusätzlichen Export-Formate gehalten, die mit dem Datensatz ausgeliefert
       werden. Die Export-Formate können z.B. CSV, JSON oder andere Formate sein.
 required:
-- id
-- $schema
-- metadata
-- title
+  - id
+  - $schema
+  - metadata
+  - title
 $defs:
   SpatialItem:
     title: Spatial Core
