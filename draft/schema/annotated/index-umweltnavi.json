@@ -1796,7 +1796,7 @@
             },
             "oid": {
               "type": "string",
-              "description": "Objekt ID (eindeutig über alle Datenkataloge). Setzt sich aus  \"source\" und \"source_id\" (bzw. \"source\" und \"origin\" und \"classification\") zusammen und wird für Eigenschaft \"id\" verwendet.",
+              "description": "Objekt ID (eindeutig über alle Datenkataloge). Setzt sich aus \"source\" und \"source_id\" (bzw. \"source\" und \"origin\" und \"classification\") zusammen und wird für Eigenschaft \"id\" verwendet.",
               "examples": [
                 "nlwkn-dsk-4922-21000"
               ]
@@ -2069,6 +2069,8 @@
                           "unevaluatedProperties": false,
                           "properties": {
                             "temporal": {
+                              "description": "z.B. Aufnahmedatum eines Bildes",
+                              "$comment": "Ehemaliges Indexfeld: object_date",
                               "type": "object",
                               "unevaluatedProperties": false,
                               "properties": {
@@ -2128,9 +2130,7 @@
                                     "date_text"
                                   ]
                                 }
-                              ],
-                              "description": "z.B. Aufnahmedatum eines Bildes",
-                              "$comment": "Ehemaliges Indexfeld: object_date"
+                              ]
                             },
                             "source": {
                               "type": "object",
@@ -2451,6 +2451,8 @@
                     ]
                   },
                   "temporal": {
+                    "description": "Datum der Erhebung der Statistik",
+                    "$comment": "Ehemaliges Indexfeld: object_date",
                     "type": "object",
                     "unevaluatedProperties": false,
                     "properties": {
@@ -2510,9 +2512,7 @@
                           "date_text"
                         ]
                       }
-                    ],
-                    "description": "Datum der Erhebung der Statistik",
-                    "$comment": "Ehemaliges Indexfeld: object_date"
+                    ]
                   },
                   "import_ref": {
                     "type": "object",
@@ -2619,6 +2619,8 @@
                                 "type": "string"
                               },
                               "temporal": {
+                                "description": "Fund, Beobachtung in Observation.org",
+                                "$comment": "Ehemaliges Indexfeld: object_date",
                                 "type": "object",
                                 "unevaluatedProperties": false,
                                 "properties": {
@@ -2678,9 +2680,7 @@
                                       "date_text"
                                     ]
                                   }
-                                ],
-                                "description": "Fund, Beobachtung in Observation.org",
-                                "$comment": "Ehemaliges Indexfeld: object_date"
+                                ]
                               },
                               "image": {
                                 "allOf": [
@@ -2711,6 +2711,8 @@
                                     "unevaluatedProperties": false,
                                     "properties": {
                                       "temporal": {
+                                        "description": "z.B. Aufnahmedatum eines Bildes",
+                                        "$comment": "Ehemaliges Indexfeld: object_date",
                                         "type": "object",
                                         "unevaluatedProperties": false,
                                         "properties": {
@@ -2770,9 +2772,7 @@
                                               "date_text"
                                             ]
                                           }
-                                        ],
-                                        "description": "z.B. Aufnahmedatum eines Bildes",
-                                        "$comment": "Ehemaliges Indexfeld: object_date"
+                                        ]
                                       },
                                       "source": {
                                         "type": "object",
@@ -2917,6 +2917,8 @@
                     ]
                   },
                   "temporal": {
+                    "description": "Datum der Erhebung der Statistik",
+                    "$comment": "Ehemaliges Indexfeld: object_date",
                     "type": "object",
                     "unevaluatedProperties": false,
                     "properties": {
@@ -2976,9 +2978,7 @@
                           "date_text"
                         ]
                       }
-                    ],
-                    "description": "Datum der Erhebung der Statistik",
-                    "$comment": "Ehemaliges Indexfeld: object_date"
+                    ]
                   },
                   "import_ref": {
                     "type": "object",
@@ -3999,7 +3999,7 @@
       "title": "UmweltNavi + InGrid",
       "allOf": [
         {
-          "title": "Only InGrid",
+          "title": "Exclude other types",
           "not": {
             "anyOf": [
               {
@@ -5635,6 +5635,7 @@
             "metadata": {
               "allOf": [
                 {
+                  "title": "Core-Metadata",
                   "type": "object",
                   "properties": {
                     "data_type": {
@@ -5768,8 +5769,7 @@
                     "data_type",
                     "created",
                     "modified"
-                  ],
-                  "title": "Core-Metadata"
+                  ]
                 },
                 {
                   "title": "InGrid-Metadata",
@@ -5995,11 +5995,13 @@
       "title": "UmweltNavi + InGrid UPSH",
       "allOf": [
         {
+          "title": "Required upsh-field",
           "required": [
             "upsh"
           ]
         },
         {
+          "title": "Exclude other types",
           "not": {
             "anyOf": [
               {
@@ -7695,6 +7697,7 @@
             "metadata": {
               "allOf": [
                 {
+                  "title": "Core-Metadata",
                   "type": "object",
                   "properties": {
                     "data_type": {
@@ -7828,8 +7831,7 @@
                     "data_type",
                     "created",
                     "modified"
-                  ],
-                  "title": "Core-Metadata"
+                  ]
                 },
                 {
                   "title": "InGrid-Metadata",
@@ -8055,14 +8057,25 @@
       "title": "UmweltNavi + Address",
       "allOf": [
         {
+          "title": "Required address-field",
           "required": [
             "address"
           ]
         },
         {
+          "title": "Exclude other types",
           "not": {
-            "required": [
-              "opendata"
+            "anyOf": [
+              {
+                "required": [
+                  "opendata"
+                ]
+              },
+              {
+                "required": [
+                  "upsh"
+                ]
+              }
             ]
           }
         },
@@ -8104,6 +8117,7 @@
               }
             },
             "metadata": {
+              "description": "Angaben zur Adresse statt zum Metadatensatz.",
               "type": "object",
               "properties": {
                 "data_type": {
@@ -8237,8 +8251,7 @@
                 "data_type",
                 "created",
                 "modified"
-              ],
-              "description": "Angaben zur Adresse statt zum Metadatensatz."
+              ]
             },
             "title": {
               "x-transform": {
@@ -8369,7 +8382,6 @@
                   {
                     "type": "object",
                     "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-                    "unevaluatedProperties": false,
                     "properties": {
                       "document_type": {
                         "type": "string",
@@ -8454,7 +8466,6 @@
                   },
                   {
                     "type": "object",
-                    "unevaluatedProperties": false,
                     "properties": {
                       "salutation": {
                         "type": "string",
@@ -8469,11 +8480,11 @@
                         ]
                       },
                       "salutation_ref_uri": {
-                        "type": "string",
-                        "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                        "description": "Verweis auf den Eintrag der Codeliste 4300 zu `salutation`; fehlt bei freien Einträgen.",
                         "examples": [
-                          "/codelist/1234/3"
-                        ]
+                          "/codelist/4300/1"
+                        ],
+                        "type": "string"
                       },
                       "academic_title": {
                         "type": "string",
@@ -8554,9 +8565,9 @@
                   ]
                 },
                 "else": {
+                  "unevaluatedProperties": false,
                   "type": "object",
                   "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-                  "unevaluatedProperties": false,
                   "properties": {
                     "document_type": {
                       "type": "string",
@@ -8831,6 +8842,7 @@
                   ]
                 },
                 {
+                  "description": "Angaben zur Adresse statt zum Metadatensatz.",
                   "type": "object",
                   "properties": {
                     "data_type": {
@@ -8964,8 +8976,7 @@
                     "data_type",
                     "created",
                     "modified"
-                  ],
-                  "description": "Angaben zur Adresse statt zum Metadatensatz."
+                  ]
                 },
                 {
                   "properties": {
@@ -10159,7 +10170,7 @@
             },
             "oid": {
               "type": "string",
-              "description": "Objekt ID (eindeutig über alle Datenkataloge). Setzt sich aus  \"source\" und \"source_id\" (bzw. \"source\" und \"origin\" und \"classification\") zusammen und wird für Eigenschaft \"id\" verwendet.",
+              "description": "Objekt ID (eindeutig über alle Datenkataloge). Setzt sich aus \"source\" und \"source_id\" (bzw. \"source\" und \"origin\" und \"classification\") zusammen und wird für Eigenschaft \"id\" verwendet.",
               "examples": [
                 "nlwkn-dsk-4922-21000"
               ]
@@ -10432,6 +10443,8 @@
                           "unevaluatedProperties": false,
                           "properties": {
                             "temporal": {
+                              "description": "z.B. Aufnahmedatum eines Bildes",
+                              "$comment": "Ehemaliges Indexfeld: object_date",
                               "type": "object",
                               "unevaluatedProperties": false,
                               "properties": {
@@ -10491,9 +10504,7 @@
                                     "date_text"
                                   ]
                                 }
-                              ],
-                              "description": "z.B. Aufnahmedatum eines Bildes",
-                              "$comment": "Ehemaliges Indexfeld: object_date"
+                              ]
                             },
                             "source": {
                               "type": "object",
@@ -10814,6 +10825,8 @@
                     ]
                   },
                   "temporal": {
+                    "description": "Datum der Erhebung der Statistik",
+                    "$comment": "Ehemaliges Indexfeld: object_date",
                     "type": "object",
                     "unevaluatedProperties": false,
                     "properties": {
@@ -10873,9 +10886,7 @@
                           "date_text"
                         ]
                       }
-                    ],
-                    "description": "Datum der Erhebung der Statistik",
-                    "$comment": "Ehemaliges Indexfeld: object_date"
+                    ]
                   },
                   "import_ref": {
                     "type": "object",
@@ -10982,6 +10993,8 @@
                                 "type": "string"
                               },
                               "temporal": {
+                                "description": "Fund, Beobachtung in Observation.org",
+                                "$comment": "Ehemaliges Indexfeld: object_date",
                                 "type": "object",
                                 "unevaluatedProperties": false,
                                 "properties": {
@@ -11041,9 +11054,7 @@
                                       "date_text"
                                     ]
                                   }
-                                ],
-                                "description": "Fund, Beobachtung in Observation.org",
-                                "$comment": "Ehemaliges Indexfeld: object_date"
+                                ]
                               },
                               "image": {
                                 "allOf": [
@@ -11074,6 +11085,8 @@
                                     "unevaluatedProperties": false,
                                     "properties": {
                                       "temporal": {
+                                        "description": "z.B. Aufnahmedatum eines Bildes",
+                                        "$comment": "Ehemaliges Indexfeld: object_date",
                                         "type": "object",
                                         "unevaluatedProperties": false,
                                         "properties": {
@@ -11133,9 +11146,7 @@
                                               "date_text"
                                             ]
                                           }
-                                        ],
-                                        "description": "z.B. Aufnahmedatum eines Bildes",
-                                        "$comment": "Ehemaliges Indexfeld: object_date"
+                                        ]
                                       },
                                       "source": {
                                         "type": "object",
@@ -11280,6 +11291,8 @@
                     ]
                   },
                   "temporal": {
+                    "description": "Datum der Erhebung der Statistik",
+                    "$comment": "Ehemaliges Indexfeld: object_date",
                     "type": "object",
                     "unevaluatedProperties": false,
                     "properties": {
@@ -11339,9 +11352,7 @@
                           "date_text"
                         ]
                       }
-                    ],
-                    "description": "Datum der Erhebung der Statistik",
-                    "$comment": "Ehemaliges Indexfeld: object_date"
+                    ]
                   },
                   "import_ref": {
                     "type": "object",
@@ -11511,6 +11522,8 @@
       "unevaluatedProperties": false,
       "properties": {
         "temporal": {
+          "description": "z.B. Aufnahmedatum eines Bildes",
+          "$comment": "Ehemaliges Indexfeld: object_date",
           "type": "object",
           "unevaluatedProperties": false,
           "properties": {
@@ -11570,9 +11583,7 @@
                 "date_text"
               ]
             }
-          ],
-          "description": "z.B. Aufnahmedatum eines Bildes",
-          "$comment": "Ehemaliges Indexfeld: object_date"
+          ]
         },
         "source": {
           "type": "object",
@@ -11678,6 +11689,8 @@
           "unevaluatedProperties": false,
           "properties": {
             "temporal": {
+              "description": "z.B. Aufnahmedatum eines Bildes",
+              "$comment": "Ehemaliges Indexfeld: object_date",
               "type": "object",
               "unevaluatedProperties": false,
               "properties": {
@@ -11737,9 +11750,7 @@
                     "date_text"
                   ]
                 }
-              ],
-              "description": "z.B. Aufnahmedatum eines Bildes",
-              "$comment": "Ehemaliges Indexfeld: object_date"
+              ]
             },
             "source": {
               "type": "object",

@@ -2117,7 +2117,6 @@
               {
                 "type": "object",
                 "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-                "unevaluatedProperties": false,
                 "properties": {
                   "document_type": {
                     "type": "string",
@@ -2190,7 +2189,6 @@
               },
               {
                 "type": "object",
-                "unevaluatedProperties": false,
                 "properties": {
                   "salutation": {
                     "type": "string",
@@ -2202,11 +2200,11 @@
                     ]
                   },
                   "salutation_ref_uri": {
-                    "type": "string",
-                    "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                    "description": "Verweis auf den Eintrag der Codeliste 4300 zu `salutation`; fehlt bei freien Einträgen.",
                     "examples": [
-                      "/codelist/1234/3"
-                    ]
+                      "/codelist/4300/1"
+                    ],
+                    "type": "string"
                   },
                   "academic_title": {
                     "type": "string",
@@ -2275,9 +2273,9 @@
               ]
             },
             "else": {
+              "unevaluatedProperties": false,
               "type": "object",
               "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-              "unevaluatedProperties": false,
               "properties": {
                 "document_type": {
                   "type": "string",
@@ -2731,7 +2729,6 @@
               {
                 "type": "object",
                 "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-                "unevaluatedProperties": false,
                 "properties": {
                   "document_type": {
                     "type": "string",
@@ -2804,7 +2801,6 @@
               },
               {
                 "type": "object",
-                "unevaluatedProperties": false,
                 "properties": {
                   "salutation": {
                     "type": "string",
@@ -2816,11 +2812,11 @@
                     ]
                   },
                   "salutation_ref_uri": {
-                    "type": "string",
-                    "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                    "description": "Verweis auf den Eintrag der Codeliste 4300 zu `salutation`; fehlt bei freien Einträgen.",
                     "examples": [
-                      "/codelist/1234/3"
-                    ]
+                      "/codelist/4300/1"
+                    ],
+                    "type": "string"
                   },
                   "academic_title": {
                     "type": "string",
@@ -2889,9 +2885,9 @@
               ]
             },
             "else": {
+              "unevaluatedProperties": false,
               "type": "object",
               "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-              "unevaluatedProperties": false,
               "properties": {
                 "document_type": {
                   "type": "string",
@@ -2969,7 +2965,6 @@
     "GeneralAddress": {
       "type": "object",
       "description": "Angaben zur Adresse ohne Gegenstück in den \"Root fields\". `salutation`, `academic_title`,\n`first_name` und `last_name` nur bei `InGridPersonDoc`; dort ist `last_name` Pflicht.\n",
-      "unevaluatedProperties": false,
       "properties": {
         "document_type": {
           "type": "string",
@@ -3057,7 +3052,6 @@
     },
     "Person": {
       "type": "object",
-      "unevaluatedProperties": false,
       "properties": {
         "salutation": {
           "type": "string",
@@ -3069,11 +3063,11 @@
           ]
         },
         "salutation_ref_uri": {
-          "type": "string",
-          "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+          "description": "Verweis auf den Eintrag der Codeliste 4300 zu `salutation`; fehlt bei freien Einträgen.",
           "examples": [
-            "/codelist/1234/3"
-          ]
+            "/codelist/4300/1"
+          ],
+          "type": "string"
         },
         "academic_title": {
           "type": "string",
