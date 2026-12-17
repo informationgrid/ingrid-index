@@ -26,6 +26,23 @@ $defs:
     type: object
     title: OpenData
     properties:
+      temporal:
+        type: object
+        description: "Enthält zusätzliche Informationen zur Aktualität des Datensatzes, einschließlich Status, Pflegeintervall und benutzerdefinierten Pflegeintervall."
+        unevaluatedProperties: false
+        allOf:
+          - $ref: ./parts/shared-types.yaml#/$defs/Temporal
+            type: object
+          - type: object
+            title: InGrid Temporal
+            properties:
+              accrual_periodicity:
+                type: string
+                description: Die Aktualisierungsfrequenz des Datensatzes
+              accrual_periodicity_ref_uri:
+                $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
+              data:
+                $ref: ./parts/shared-types.yaml#/$defs/TemporalData
       exports:
         unevaluatedProperties: false
         properties:
@@ -63,12 +80,6 @@ $defs:
         type: object
         unevaluatedProperties: false
         properties:
-          temporal:
-            type: object
-            unevaluatedProperties: false
-            properties:
-              data:
-                $ref: ./parts/shared-types.yaml#/$defs/TemporalData
           landing_page:
             type: string
             x-transform:
@@ -224,8 +235,3 @@ $defs:
           quality_process_uri:
             type: string
             description: Eine URI, die auf den Prozess zur Qualitätssicherung des Datensatzes verweist. Es handelt sich idealerweise um die URL einer Webseite.
-          accrual_periodicity:
-            type: string
-            description: Die Aktualisierungsfrequenz des Datensatzes
-          accrual_periodicity_ref_uri:
-            $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri

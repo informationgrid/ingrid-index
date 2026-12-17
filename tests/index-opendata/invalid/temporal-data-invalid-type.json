@@ -1,0 +1,17 @@
+{
+  "$schema": "https://example.com/schemas/index-opendata.json",
+  "id": "opendata-temporal-example",
+  "title": "OpenData temporal example",
+  "metadata": {
+    "data_type": "OPENDATA",
+    "created": null,
+    "modified": null
+  },
+  "opendata": {
+    "temporal": {
+      "data": {
+        "type": "since"
+      }
+    }
+  }
+}

@@ -70,6 +70,7 @@ $defs:
         unevaluatedProperties: false
         allOf:
           - $ref: ./parts/shared-types.yaml#/$defs/Temporal
+            type: object
           - type: object
             title: InGrid Temporal
             properties:

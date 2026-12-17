@@ -1,0 +1,23 @@
+{
+  "$schema": "https://example.com/schemas/index-opendata.json",
+  "id": "opendata-temporal-example",
+  "title": "OpenData temporal example",
+  "metadata": {
+    "data_type": "OPENDATA",
+    "created": null,
+    "modified": null
+  },
+  "opendata": {
+    "temporal": {
+      "data": {
+        "type": "range",
+        "date_range": {
+          "start": "2020-01-01T00:00:00Z",
+          "end": "2024-12-31T00:00:00Z"
+        },
+        "interval_from": "date",
+        "interval_to": "continuously"
+      }
+    }
+  }
+}
