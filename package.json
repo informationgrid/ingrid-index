@@ -11,8 +11,8 @@
     "build": "npm run check && npm run build:schemas && npm run build:docs"
   },
   "dependencies": {
-    "@apidevtools/json-schema-ref-parser": "^11.7.3",
-    "js-yaml": "^4.1.1"
+    "@apidevtools/json-schema-ref-parser": "^16.1.1",
+    "js-yaml": "^5.6.0"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
