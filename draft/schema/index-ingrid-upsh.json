@@ -156,6 +156,13 @@
           "items": {
             "unevaluatedProperties": false,
             "properties": {
+              "id": {
+                "type": "string",
+                "description": "Referenz-ID auf einen Kontakt, üblicherweise eine UUID",
+                "examples": [
+                  "0b114942-db3b-4a99-bd22-8990d8a69fc5"
+                ]
+              },
               "role": {
                 "type": "string"
               },
@@ -217,7 +224,7 @@
             "properties": {
               "name": {
                 "type": "string",
-                "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                 "examples": [
                   "<oid>-<geometrie-id> (für UMWELTNAVI)"
                 ]
@@ -629,13 +636,19 @@
             ]
           }
         },
+        "tags": {
+          "type": "array",
+          "description": "Enthält Tags, die den Metadatensatz beschreiben",
+          "items": {
+            "type": "string"
+          }
+        },
         "references": {
           "type": "array",
           "description": "Enthält Verweise zu externen Ressourcen oder Downloads, die mit dem Datensatz verbunden sind. Hier können auch URLs zu getCapabilities-Anfragen angegeben werden.",
           "items": {
             "type": "object",
             "title": "item",
-            "unevaluatedProperties": false,
             "properties": {
               "url": {
                 "type": "string",
@@ -695,7 +708,7 @@
           "properties": {
             "name": {
               "type": "string",
-              "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+              "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
               "examples": [
                 "<oid>-<geometrie-id> (für UMWELTNAVI)"
               ]
@@ -1001,7 +1014,7 @@
                     "properties": {
                       "name": {
                         "type": "string",
-                        "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                        "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                         "examples": [
                           "<oid>-<geometrie-id> (für UMWELTNAVI)"
                         ]
@@ -1300,6 +1313,53 @@
             }
           }
         },
+        "StrictReferences": {
+          "type": "object",
+          "properties": {
+            "references": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Die URL zur externen Ressource oder Download."
+                      },
+                      "type": {
+                        "type": "string",
+                        "title": "type",
+                        "description": "Gibt den Typ der externen Ressource oder Download an.",
+                        "examples": [
+                          "3600 - Gekoppelte Daten",
+                          "5304 - Bestellung",
+                          "3535 - Schlüsselkatalog"
+                        ]
+                      },
+                      "type_ref_uri": {
+                        "type": "string",
+                        "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                        "examples": [
+                          "/codelist/1234/3"
+                        ]
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Ein Titel der externen Ressource oder Download."
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "description": "Eine Beschreibung der externen Ressource oder Download."
+                      }
+                    }
+                  }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        },
         "Metadata": {
           "type": "object",
           "properties": {
@@ -1407,7 +1467,6 @@
         },
         "ReferenceItem": {
           "type": "object",
-          "unevaluatedProperties": false,
           "properties": {
             "url": {
               "type": "string",
@@ -1455,7 +1514,7 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                    "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                     "examples": [
                       "<oid>-<geometrie-id> (für UMWELTNAVI)"
                     ]
@@ -2022,10 +2081,117 @@
                   "examples": [
                     60
                   ]
+                },
+                "data": {
+                  "type": "object",
+                  "description": "Zeitbezug der Daten, wie er im InGrid-Editor erfasst wurde.",
+                  "unevaluatedProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Art des Zeitbezugs: Zeitraum (`range`), Zeitpunkt (`at`) oder keine Angabe (`none`).",
+                      "enum": [
+                        "range",
+                        "at",
+                        "none"
+                      ]
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Zeitpunkt, bei `type` `at`."
+                    },
+                    "date_range": {
+                      "type": "object",
+                      "description": "Zeitraum, bei `type` `range`.",
+                      "unevaluatedProperties": false,
+                      "properties": {
+                        "start": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Beginn des Zeitraums."
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Ende des Zeitraums."
+                        }
+                      }
+                    },
+                    "interval_from": {
+                      "type": "string",
+                      "description": "Art des Beginns: festes Datum (`date`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "not-available"
+                      ]
+                    },
+                    "interval_to": {
+                      "type": "string",
+                      "description": "Art des Endes: festes Datum (`date`), fortlaufend (`continuously`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "continuously",
+                        "not-available"
+                      ]
+                    }
+                  }
                 }
               }
             }
           ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "Die URL zur externen Ressource oder Download."
+                  },
+                  "type": {
+                    "type": "string",
+                    "title": "type",
+                    "description": "Gibt den Typ der externen Ressource oder Download an.",
+                    "examples": [
+                      "3600 - Gekoppelte Daten",
+                      "5304 - Bestellung",
+                      "3535 - Schlüsselkatalog"
+                    ]
+                  },
+                  "type_ref_uri": {
+                    "type": "string",
+                    "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                    "examples": [
+                      "/codelist/1234/3"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Ein Titel der externen Ressource oder Download."
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "description": "Eine Beschreibung der externen Ressource oder Download."
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "title": "InGrid Reference",
+                "properties": {
+                  "content_type": {
+                    "type": "string",
+                    "description": "Beschreibt den Inhaltstyp der externen Ressource oder Download."
+                  }
+                }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
         },
         "exports": {
           "unevaluatedProperties": true,

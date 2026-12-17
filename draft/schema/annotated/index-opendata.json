@@ -216,6 +216,13 @@
           "items": {
             "unevaluatedProperties": false,
             "properties": {
+              "id": {
+                "type": "string",
+                "description": "Referenz-ID auf einen Kontakt, üblicherweise eine UUID",
+                "examples": [
+                  "0b114942-db3b-4a99-bd22-8990d8a69fc5"
+                ]
+              },
               "role": {
                 "type": "string",
                 "x-transform": {
@@ -321,7 +328,7 @@
             "properties": {
               "name": {
                 "type": "string",
-                "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                 "x-transform": {
                   "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n",
                   "dcat-ap": "Kein Gegenstück in DCAT-AP.\n"
@@ -769,6 +776,13 @@
             ]
           }
         },
+        "tags": {
+          "type": "array",
+          "description": "Enthält Tags, die den Metadatensatz beschreiben",
+          "items": {
+            "type": "string"
+          }
+        },
         "references": {
           "type": "array",
           "description": "Enthält Verweise zu externen Ressourcen oder Downloads, die mit dem Datensatz verbunden sind. Hier können auch URLs zu getCapabilities-Anfragen angegeben werden.",
@@ -779,7 +793,6 @@
           "items": {
             "type": "object",
             "title": "item",
-            "unevaluatedProperties": false,
             "properties": {
               "url": {
                 "type": "string",
@@ -843,7 +856,7 @@
           "properties": {
             "name": {
               "type": "string",
-              "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+              "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
               "x-transform": {
                 "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n",
                 "dcat-ap": "Kein Gegenstück in DCAT-AP.\n"
@@ -1173,7 +1186,7 @@
                     "properties": {
                       "name": {
                         "type": "string",
-                        "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                        "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                         "x-transform": {
                           "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n",
                           "dcat-ap": "Kein Gegenstück in DCAT-AP.\n"
@@ -1496,6 +1509,53 @@
             }
           }
         },
+        "StrictReferences": {
+          "type": "object",
+          "properties": {
+            "references": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string",
+                        "description": "Die URL zur externen Ressource oder Download."
+                      },
+                      "type": {
+                        "type": "string",
+                        "title": "type",
+                        "description": "Gibt den Typ der externen Ressource oder Download an.",
+                        "examples": [
+                          "3600 - Gekoppelte Daten",
+                          "5304 - Bestellung",
+                          "3535 - Schlüsselkatalog"
+                        ]
+                      },
+                      "type_ref_uri": {
+                        "type": "string",
+                        "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                        "examples": [
+                          "/codelist/1234/3"
+                        ]
+                      },
+                      "title": {
+                        "type": "string",
+                        "description": "Ein Titel der externen Ressource oder Download."
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "description": "Eine Beschreibung der externen Ressource oder Download."
+                      }
+                    }
+                  }
+                ],
+                "unevaluatedProperties": false
+              }
+            }
+          }
+        },
         "Metadata": {
           "type": "object",
           "properties": {
@@ -1634,7 +1694,6 @@
         },
         "ReferenceItem": {
           "type": "object",
-          "unevaluatedProperties": false,
           "properties": {
             "url": {
               "type": "string",
@@ -1682,7 +1741,7 @@
                 "properties": {
                   "name": {
                     "type": "string",
-                    "description": "Kann einen Namen oder eine ID gür eine Geometrie enthalten.",
+                    "description": "Kann einen Namen oder eine ID für eine Geometrie enthalten.",
                     "x-transform": {
                       "iso19139-2007": "Kein Gegenstück in ISO 19139:2007.\n",
                       "dcat-ap": "Kein Gegenstück in DCAT-AP.\n"
@@ -2007,6 +2066,53 @@
     },
     {
       "type": "object",
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "description": "Die URL zur externen Ressource oder Download."
+                  },
+                  "type": {
+                    "type": "string",
+                    "title": "type",
+                    "description": "Gibt den Typ der externen Ressource oder Download an.",
+                    "examples": [
+                      "3600 - Gekoppelte Daten",
+                      "5304 - Bestellung",
+                      "3535 - Schlüsselkatalog"
+                    ]
+                  },
+                  "type_ref_uri": {
+                    "type": "string",
+                    "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                    "examples": [
+                      "/codelist/1234/3"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Ein Titel der externen Ressource oder Download."
+                  },
+                  "explanation": {
+                    "type": "string",
+                    "description": "Eine Beschreibung der externen Ressource oder Download."
+                  }
+                }
+              }
+            ],
+            "unevaluatedProperties": false
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
       "title": "OpenData",
       "properties": {
         "exports": {
@@ -2030,6 +2136,67 @@
           "type": "object",
           "unevaluatedProperties": false,
           "properties": {
+            "temporal": {
+              "type": "object",
+              "unevaluatedProperties": false,
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "description": "Zeitbezug der Daten, wie er im InGrid-Editor erfasst wurde.",
+                  "unevaluatedProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Art des Zeitbezugs: Zeitraum (`range`), Zeitpunkt (`at`) oder keine Angabe (`none`).",
+                      "enum": [
+                        "range",
+                        "at",
+                        "none"
+                      ]
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Zeitpunkt, bei `type` `at`."
+                    },
+                    "date_range": {
+                      "type": "object",
+                      "description": "Zeitraum, bei `type` `range`.",
+                      "unevaluatedProperties": false,
+                      "properties": {
+                        "start": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Beginn des Zeitraums."
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Ende des Zeitraums."
+                        }
+                      }
+                    },
+                    "interval_from": {
+                      "type": "string",
+                      "description": "Art des Beginns: festes Datum (`date`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "not-available"
+                      ]
+                    },
+                    "interval_to": {
+                      "type": "string",
+                      "description": "Art des Endes: festes Datum (`date`), fortlaufend (`continuously`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "continuously",
+                        "not-available"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "landing_page": {
               "type": "string",
               "x-transform": {
@@ -2122,16 +2289,34 @@
                     "x-transform": {
                       "dcat-ap": "# Lesen & schreiben\n\n`dcat:distribution/dcatap:availability`\n\n## Mapping (logic)\n\n- `availability` ↔ letzter Pfadabschnitt der IRI aus\n  `http://publications.europa.eu/resource/authority/planned-availability/` (z. B. `STABLE`)\n"
                     }
+                  },
+                  "by_clause": {
+                    "type": "string"
                   }
                 }
               }
             },
-            "political_geocoding_level": {
+            "political_geocoding_level_uri": {
               "type": "string",
-              "description": "Werte kommen aus der Katalog-Codeliste 20006. TODO enum verwenden oder flexibel bleiben?",
+              "description": "Geopolitische Abdeckung des Datensatzes, etwa durch Kennzeichnung der Verwaltungsebene Bund, Bundesland, Kreis oder Kommune. Werte kommen aus der Katalog-Codeliste 20006. TODO enum verwenden oder flexibel bleiben?",
               "x-transform": {
                 "dcat-ap": "# Lesen & schreiben\n\n`dcatde:politicalGeocodingLevelURI`\n\n> DCAT-AP.de-Erweiterung.\n"
               }
+            },
+            "quality_process_uri": {
+              "type": "string",
+              "description": "Eine URI, die auf den Prozess zur Qualitätssicherung des Datensatzes verweist. Es handelt sich idealerweise um die URL einer Webseite."
+            },
+            "accrual_periodicity": {
+              "type": "string",
+              "description": "Die Aktualisierungsfrequenz des Datensatzes"
+            },
+            "accrual_periodicity_ref_uri": {
+              "type": "string",
+              "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+              "examples": [
+                "/codelist/1234/3"
+              ]
             }
           }
         }
@@ -2307,6 +2492,67 @@
           "type": "object",
           "unevaluatedProperties": false,
           "properties": {
+            "temporal": {
+              "type": "object",
+              "unevaluatedProperties": false,
+              "properties": {
+                "data": {
+                  "type": "object",
+                  "description": "Zeitbezug der Daten, wie er im InGrid-Editor erfasst wurde.",
+                  "unevaluatedProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "Art des Zeitbezugs: Zeitraum (`range`), Zeitpunkt (`at`) oder keine Angabe (`none`).",
+                      "enum": [
+                        "range",
+                        "at",
+                        "none"
+                      ]
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Zeitpunkt, bei `type` `at`."
+                    },
+                    "date_range": {
+                      "type": "object",
+                      "description": "Zeitraum, bei `type` `range`.",
+                      "unevaluatedProperties": false,
+                      "properties": {
+                        "start": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Beginn des Zeitraums."
+                        },
+                        "end": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "Ende des Zeitraums."
+                        }
+                      }
+                    },
+                    "interval_from": {
+                      "type": "string",
+                      "description": "Art des Beginns: festes Datum (`date`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "not-available"
+                      ]
+                    },
+                    "interval_to": {
+                      "type": "string",
+                      "description": "Art des Endes: festes Datum (`date`), fortlaufend (`continuously`) oder nicht verfügbar (`not-available`).",
+                      "enum": [
+                        "date",
+                        "continuously",
+                        "not-available"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
             "landing_page": {
               "type": "string",
               "x-transform": {
@@ -2399,16 +2645,34 @@
                     "x-transform": {
                       "dcat-ap": "# Lesen & schreiben\n\n`dcat:distribution/dcatap:availability`\n\n## Mapping (logic)\n\n- `availability` ↔ letzter Pfadabschnitt der IRI aus\n  `http://publications.europa.eu/resource/authority/planned-availability/` (z. B. `STABLE`)\n"
                     }
+                  },
+                  "by_clause": {
+                    "type": "string"
                   }
                 }
               }
             },
-            "political_geocoding_level": {
+            "political_geocoding_level_uri": {
               "type": "string",
-              "description": "Werte kommen aus der Katalog-Codeliste 20006. TODO enum verwenden oder flexibel bleiben?",
+              "description": "Geopolitische Abdeckung des Datensatzes, etwa durch Kennzeichnung der Verwaltungsebene Bund, Bundesland, Kreis oder Kommune. Werte kommen aus der Katalog-Codeliste 20006. TODO enum verwenden oder flexibel bleiben?",
               "x-transform": {
                 "dcat-ap": "# Lesen & schreiben\n\n`dcatde:politicalGeocodingLevelURI`\n\n> DCAT-AP.de-Erweiterung.\n"
               }
+            },
+            "quality_process_uri": {
+              "type": "string",
+              "description": "Eine URI, die auf den Prozess zur Qualitätssicherung des Datensatzes verweist. Es handelt sich idealerweise um die URL einer Webseite."
+            },
+            "accrual_periodicity": {
+              "type": "string",
+              "description": "Die Aktualisierungsfrequenz des Datensatzes"
+            },
+            "accrual_periodicity_ref_uri": {
+              "type": "string",
+              "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+              "examples": [
+                "/codelist/1234/3"
+              ]
             }
           }
         }
