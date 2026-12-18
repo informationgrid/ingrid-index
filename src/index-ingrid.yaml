@@ -111,9 +111,9 @@ $defs:
                   - 5 - monatlich
               maintenance_frequency_ref_uri:
                 $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
-              user_defined_maintenance_frequency_in_sec:
+              user_defined_maintenance_frequency:
                 type: string
-                description: "Enthält das benutzerdefinierte Pflegeintervall des Datensatzes in Sekunden."
+                description: "Enthält das benutzerdefinierte Pflegeintervall des Datensatzes. Die Einheit wird durch `user_defined_maintenance_frequency_unit` angegeben."
                 x-transform:
                   iso19139-2007: |
                     # Lesen & schreiben
@@ -125,6 +125,15 @@ $defs:
                     - Sekunden ↔ ISO-8601-Dauer (z. B. `P1D` = 86400; geschrieben als `PT<n>S`)
                 examples:
                   - 60
+              user_defined_maintenance_frequency_unit:
+                type: string
+                description: "Enthält die Einheit des benutzerdefinierten Pflegeintervalls des Datensatzes unter Verwendung der Codeliste 1230."
+                examples:
+                  - Sekunden
+                  - Stunden
+                  - Tage
+              user_defined_maintenance_frequency_unit_ref_uri:
+                $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
               data:
                 $ref: ./parts/shared-types.yaml#/$defs/TemporalData
       references:
@@ -965,6 +974,60 @@ $defs:
                       # Lesen & schreiben
 
                       `gmd:dataQualityInfo/gmd:DQ_DataQuality/gmd:report/gmd:DQ_DomainConsistency/gmd:result/gmd:DQ_ConformanceResult/gmd:explanation/gco:CharacterString`
+          # Rechtliche Grundlagen
+          legalBasicsDescriptions:
+            type: array
+            description: Angabe der rechtlichen Grundlage, die die Erhebung der beschriebenen Daten veranlasst hat. Hier können Kürzel von Gesetzen, Erlassen, Verordnungen usw. eingetragen werden, in denen z. B. die Methode oder die Form der Erhebung der im Objekt beschriebenen Daten festgelegt oder beschrieben wird. Es ist bei Bedarf der Eintrag mehrerer Angaben möglich.
+            items:
+              type: string
+
+          # Datenformat
+          distribution:
+            type: object
+            title: distribution
+            description: Angabe des Formats der Daten in DV-technischer Hinsicht, in welchem diese verfügbar sind. Das Format wird durch 4 unterschiedliche Eingaben spezifiziert. Der Name muss ausgefüllt werden.
+            properties:
+              format:
+                type: array
+                items:
+                  type: object
+                  title: item
+                  properties:
+                    name:
+                      type: string
+                      title: name
+                    name_ref_uri:
+                      $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
+                    version:
+                      type: string
+                    compression:
+                      type: string
+                    specification:
+                      type: string
+          # Medienoption
+          digitalTransferOptions:
+            type: array
+            description: "Angabe, auf welchen Medien die Daten zur Verfügung gestellt werden können. Hier können elektronische Datenträger als auch Medien in Papierform angegeben werden, auf denen die im Objekt beschriebenen Daten dem Nutzer zur Verfügung stehen. Es können mehrere Medien eingetragen werden. Medium: Angabe der Medien, auf denen der Datensatz bereit gestellt werden kann (ISO-Auswahlliste) Datenvolumen: Umfang des Datenvolumens in MB (Fließkommazahl) Speicherort: Ort der Datenspeicherung im Intranet/Internet, Angabe als Verweis"
+            items:
+              type: object
+              title: item
+              properties:
+                name:
+                  type: string
+                  title: name
+                transferSize:
+                  type: object
+                  title: transferSize
+                  properties:
+                    value:
+                      type: integer
+                    unit:
+                      type: string
+                      title: unit
+                    unit_ref_uri:
+                      $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
+                mediumNote:
+                  type: string
 
           #   - Bestellinformationen
           order_info:
