@@ -536,7 +536,7 @@
           "type": "object",
           "unevaluatedProperties": true,
           "properties": {
-            "data_temporal": {
+            "events": {
               "type": "array",
               "items": {
                 "type": "object",
@@ -3926,7 +3926,7 @@
                   "type": "object",
                   "unevaluatedProperties": true,
                   "properties": {
-                    "data_temporal": {
+                    "events": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -4289,15 +4289,19 @@
                       "title": "Typen",
                       "description": "Beschreibt die Typen der Repräsentation",
                       "items": {
-                        "type": "string",
-                        "enum": [
-                          "text",
-                          "vector",
-                          "tin",
-                          "video",
-                          "stereomodel",
-                          "grid"
-                        ]
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "name_ref_uri": {
+                            "type": "string",
+                            "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                            "examples": [
+                              "/codelist/1234/3"
+                            ]
+                          }
+                        }
                       }
                     },
                     "vector": {
@@ -5562,7 +5566,7 @@
                   "type": "object",
                   "unevaluatedProperties": true,
                   "properties": {
-                    "data_temporal": {
+                    "events": {
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -5925,15 +5929,19 @@
                       "title": "Typen",
                       "description": "Beschreibt die Typen der Repräsentation",
                       "items": {
-                        "type": "string",
-                        "enum": [
-                          "text",
-                          "vector",
-                          "tin",
-                          "video",
-                          "stereomodel",
-                          "grid"
-                        ]
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "name_ref_uri": {
+                            "type": "string",
+                            "description": "Beschreibt eine URI, die auf eine Codeliste aus dem InGrid-Codelist-Repository verweist.",
+                            "examples": [
+                              "/codelist/1234/3"
+                            ]
+                          }
+                        }
                       }
                     },
                     "vector": {
@@ -7934,7 +7942,7 @@
                   "type": "object",
                   "unevaluatedProperties": true,
                   "properties": {
-                    "data_temporal": {
+                    "events": {
                       "type": "array",
                       "items": {
                         "type": "object",

@@ -537,7 +537,7 @@
           "type": "object",
           "unevaluatedProperties": true,
           "properties": {
-            "data_temporal": {
+            "events": {
               "type": "array",
               "items": {
                 "type": "object",
@@ -1874,7 +1874,7 @@
               "type": "object",
               "unevaluatedProperties": true,
               "properties": {
-                "data_temporal": {
+                "events": {
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2224,7 +2224,7 @@
               "type": "object",
               "unevaluatedProperties": true,
               "properties": {
-                "data_temporal": {
+                "events": {
                   "type": "array",
                   "items": {
                     "type": "object",
