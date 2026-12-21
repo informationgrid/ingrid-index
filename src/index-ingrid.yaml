@@ -111,6 +111,9 @@ $defs:
                   - 5 - monatlich
               maintenance_frequency_ref_uri:
                 $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
+              maintenance_note:
+                type: string
+                description: "Enthält eine Beschreibung des Pflegeintervalls des Datensatzes."
               user_defined_maintenance_frequency:
                 type: string
                 description: "Enthält das benutzerdefinierte Pflegeintervall des Datensatzes. Die Einheit wird durch `user_defined_maintenance_frequency_unit` angegeben."
@@ -610,7 +613,7 @@ $defs:
 
           #   - Erstellungsmaßstab
           spatial_resolution_scale:
-            type: object
+            type: array
             x-transform:
               iso19139-2007: |
                 # Lesen & schreiben
@@ -620,38 +623,40 @@ $defs:
                 > Nur Datensätze. Ein `gmd:MD_Resolution` enthält entweder `gmd:equivalentScale` oder
                 > `gmd:distance`. Schreiben: ein `gmd:MD_Resolution` je gesetztem Unterfeld.
             unevaluatedProperties: false
-            properties:
-              scale:
-                type: integer
-                description: "Angabe des Erstellungsmaßstabs"
-                x-transform:
-                  iso19139-2007: |
-                    # Lesen & schreiben
-
-                    `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:equivalentScale/gmd:MD_RepresentativeFraction/gmd:denominator/gco:Integer`
-                examples:
-                  - 25000 für 1:25.000
-              resolution_ground:
-                type: number
-                description: "Bodenauflösung in Metern"
-                x-transform:
-                  iso19139-2007: |
-                    # Lesen & schreiben
-
-                    `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:distance/gco:Distance`
-
-                    > In Meter, geschrieben mit `@uom="m"`. Lesen: `gco:Distance` mit anderer Einheit als `dpi`,
-                    > umgerechnet nach `@uom`.
-              resolution_scan:
-                type: number
-                description: "Scan-Auflösung in DPI"
-                x-transform:
-                  iso19139-2007: |
-                    # Lesen & schreiben
-
-                    `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:distance/gco:Distance`
-
-                    > In dpi: `gco:Distance` mit `@uom="dpi"`.
+            items:
+              type: object
+              properties:
+                scale:
+                  type: integer
+                  description: "Angabe des Erstellungsmaßstabs"
+                  x-transform:
+                    iso19139-2007: |
+                      # Lesen & schreiben
+  
+                      `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:equivalentScale/gmd:MD_RepresentativeFraction/gmd:denominator/gco:Integer`
+                  examples:
+                    - 25000 für 1:25.000
+                resolution_ground_in_m:
+                  type: number
+                  description: "Bodenauflösung in Metern"
+                  x-transform:
+                    iso19139-2007: |
+                      # Lesen & schreiben
+  
+                      `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:distance/gco:Distance`
+  
+                      > In Meter, geschrieben mit `@uom="m"`. Lesen: `gco:Distance` mit anderer Einheit als `dpi`,
+                      > umgerechnet nach `@uom`.
+                resolution_scan_dpi:
+                  type: number
+                  description: "Scan-Auflösung in DPI"
+                  x-transform:
+                    iso19139-2007: |
+                      # Lesen & schreiben
+  
+                      `gmd:identificationInfo/*/gmd:spatialResolution/gmd:MD_Resolution/gmd:distance/gco:Distance`
+  
+                      > In dpi: `gco:Distance` mit `@uom="dpi"`.
 
           #   - Darstellender Dienst (als Referenz!)
           cross_references:
@@ -1100,7 +1105,7 @@ $defs:
 
                           ## Mapping (lookup)
 
-                          - `completenessComission` ↔ `gmd:DQ_CompletenessCommission`
+                          - `completenessCommission` ↔ `gmd:DQ_CompletenessCommission`
                           - `conceptualConsistency` ↔ `gmd:DQ_ConceptualConsistency`
                           - `domainConsistency` ↔ `gmd:DQ_DomainConsistency`
                           - `formatConsistency` ↔ `gmd:DQ_FormatConsistency`
@@ -1113,7 +1118,7 @@ $defs:
 
                           > Der Wert bestimmt das Element unter `gmd:report`.
                       enum:
-                      - completenessComission
+                      - completenessCommission
                       - conceptualConsistency
                       - domainConsistency
                       - formatConsistency
