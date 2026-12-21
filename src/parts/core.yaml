@@ -730,7 +730,7 @@ $defs:
         x-transform:
           iso19139-2007: |
             Kein Gegenstück in ISO 19139:2007. ISO 19139:2007 enthält kein Veröffentlichungsdatum des
-            Metadatensatzes; das der Ressource steht in `temporal.data_temporal` (`first_published`).
+            Metadatensatzes; das der Ressource steht in `temporal.events` (`first_published`).
           dcat-ap: |
             # Lesen & schreiben
 

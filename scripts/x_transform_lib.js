@@ -205,7 +205,7 @@ class Repo {
   // Walks an index schema and returns its fields in schema order:
   // Map<fieldPath, { path, parent, children: string[], annotations: [{ value, file, pointer, profile }] }>.
   // Field paths use `.` between properties and `[]` for array items,
-  // e.g. `temporal.data_temporal[].date_range.gte`.
+  // e.g. `temporal.events[].date_range.gte`.
   buildFieldTree(schemaFile) {
     const fields = new Map();
     const attached = new Set();

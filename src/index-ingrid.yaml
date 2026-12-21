@@ -380,14 +380,12 @@ $defs:
                     > `gmd:MD_Georectified` oder `gmd:MD_Georeferenceable` unter `gmd:spatialRepresentationInfo`, ohne
                     > Dubletten.
                 items:
-                  type: string
-                  enum:
-                    - text
-                    - vector
-                    - tin
-                    - video
-                    - stereomodel
-                    - grid
+                  type: object
+                  properties:
+                    name:
+                      type: string
+                    name_ref_uri:
+                      $ref: ./parts/shared-types.yaml#/$defs/CodelistRefUri
               vector:
                 type: array
                 title: "Vector"

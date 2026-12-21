@@ -73,7 +73,7 @@ $defs:
     type: object
     unevaluatedProperties: true
     properties:
-      data_temporal:
+      events:
         type: array
         x-transform:
           iso19139-2007: |
